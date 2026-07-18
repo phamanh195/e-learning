@@ -1,0 +1,110 @@
+.page {
+  padding: var(--space-xl) var(--space-xl) var(--space-section);
+}
+
+.status {
+  color: var(--color-muted);
+  padding: var(--space-lg) 0;
+}
+
+.filterRow {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.filterLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.filterSelect {
+  height: 40px;
+  min-width: 220px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.filterSelect:disabled {
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.table td {
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--color-hairline-soft);
+  font-size: 14px;
+}
+
+.actionsCell {
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.pageLabel {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.pageSizeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-right: var(--space-md);
+}
+
+.pageSizeSelect {
+  height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .filterRow {
+    flex-direction: column;
+  }
+
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+}

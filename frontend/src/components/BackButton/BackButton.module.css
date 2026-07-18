@@ -1,0 +1,19 @@
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.backButton:hover {
+  background-color: var(--color-surface-card);
+  color: var(--color-ink);
+}

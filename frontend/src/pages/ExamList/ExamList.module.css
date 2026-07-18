@@ -1,0 +1,168 @@
+.page {
+  padding: var(--space-xl) var(--space-xl) var(--space-section);
+}
+
+.searchRow {
+  max-width: 360px;
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.status {
+  color: var(--color-muted);
+  padding: var(--space-lg) 0;
+}
+
+.bookGroup {
+  margin-bottom: var(--space-xxl);
+}
+
+.bookHeader {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.bookTitle {
+  font-size: 22px;
+  letter-spacing: -0.3px;
+}
+
+.examGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-md);
+}
+
+.examCard {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.examInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.examCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.examName {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--font-body);
+}
+
+.attemptLabel {
+  background-color: var(--color-success);
+  color: var(--color-on-primary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.badgeNotTaken {
+  background-color: var(--color-surface-cream-strong);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.examMeta {
+  color: var(--color-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.divider {
+  height: 1px;
+  background-color: var(--color-hairline);
+  margin: var(--space-md) 0;
+}
+
+.examActions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.pageLabel {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.pageSizeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-right: var(--space-md);
+}
+
+.pageSizeSelect {
+  height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+@media (max-width: 1600px) {
+  .examGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1280px) {
+  .examGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .examGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .examGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bookHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xxs);
+  }
+}
