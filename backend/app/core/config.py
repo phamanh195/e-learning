@@ -1,0 +1,26 @@
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+
+    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5433/toeic"
+
+    jwt_secret_key: str = "change-me"
+    jwt_algorithm: str = "HS256"
+    access_token_ttl_seconds: int = 15 * 60
+    refresh_token_ttl_seconds: int = 30 * 24 * 60 * 60
+
+    refresh_token_cookie_name: str = "refresh_token"
+    refresh_token_cookie_path: str = "/api/auth"
+    refresh_token_cookie_secure: bool = True
+
+    exam_pages_storage_path: Path = Path("../resources")
+    exam_pages_url_prefix: str = "/exam-pages"
+
+    cors_allow_origins: list[str] = ["http://localhost:3000"]
+
+
+settings = Settings()

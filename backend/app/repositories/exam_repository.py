@@ -1,0 +1,82 @@
+from collections.abc import Sequence
+from typing import Any
+
+from sqlalchemy import Row, func, select
+from sqlalchemy.ext.asyncio import AsyncConnection
+
+from app.domain.models.book import Book
+from app.domain.models.exam import Exam, ExamCatalogEntry, Question
+from app.infras.db.tables import book_table, exam_table
+
+
+def _to_book(row: Row[Any]) -> Book:
+    return Book(id=row.id, book_code=row.book_code, name=row.name, created_at=row.created_at)
+
+
+def _to_exam(row: Row[Any]) -> Exam:
+    questions = [Question(**question) for question in row.questions]
+    return Exam(
+        id=row.id,
+        exam_code=row.exam_code,
+        book_code=row.code,
+        name=row.name,
+        duration_seconds=row.duration_seconds,
+        questions=questions,
+        total_questions=row.total_questions,
+        total_score=row.total_score,
+        created_at=row.created_at,
+        updated_at=row.updated_at,
+    )
+
+
+class ExamRepository:
+    def __init__(self, conn: AsyncConnection) -> None:
+        self._conn = conn
+
+    async def find_by_code(self, exam_code: str) -> Exam | None:
+        row = (
+            await self._conn.execute(select(exam_table).where(exam_table.c.exam_code == exam_code))
+        ).first()
+        return _to_exam(row) if row else None
+
+    async def find_book_by_code(self, book_code: str) -> Book | None:
+        row = (
+            await self._conn.execute(select(book_table).where(book_table.c.book_code == book_code))
+        ).first()
+        return _to_book(row) if row else None
+
+    async def count_books(self, search: str | None) -> int:
+        stmt = select(func.count()).select_from(book_table)
+        if search:
+            stmt = stmt.where(book_table.c.name.ilike(f"%{search}%"))
+        return (await self._conn.execute(stmt)).scalar_one()
+
+    async def list_books(self, search: str | None, limit: int, offset: int) -> list[Book]:
+        stmt = select(book_table)
+        if search:
+            stmt = stmt.where(book_table.c.name.ilike(f"%{search}%"))
+        stmt = stmt.order_by(book_table.c.created_at.desc()).limit(limit).offset(offset)
+        rows = (await self._conn.execute(stmt)).all()
+        return [_to_book(row) for row in rows]
+
+    async def list_exams_for_books(self, book_codes: Sequence[str]) -> list[ExamCatalogEntry]:
+        if not book_codes:
+            return []
+        stmt = select(
+            exam_table.c.exam_code,
+            exam_table.c.code,
+            exam_table.c.name,
+            exam_table.c.duration_seconds,
+            exam_table.c.total_questions,
+        ).where(exam_table.c.code.in_(book_codes))
+        rows = (await self._conn.execute(stmt)).all()
+        return [
+            ExamCatalogEntry(
+                exam_code=row.exam_code,
+                book_code=row.code,
+                name=row.name,
+                duration_seconds=row.duration_seconds,
+                total_questions=row.total_questions,
+            )
+            for row in rows
+        ]

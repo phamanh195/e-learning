@@ -40,17 +40,19 @@ backend/
 │   │                              # state transitions) — takes/returns DTOs or value_objects, no DB or HTTP
 │   │
 │   ├── services/
-│   │   ├── exam_service.py      # orchestrates domain rules + repositories for exam use cases
-│   │   ├── attempt_service.py   # orchestrates attempt use cases
-│   │   └── auth_service.py      # orchestrates auth use cases
+│   │   ├── exam_service.py      # ExamService — orchestrates domain rules + repositories for exam use cases
+│   │   ├── attempt_service.py   # AttemptService — orchestrates attempt use cases
+│   │   └── auth_service.py      # AuthService — orchestrates auth use cases
+│   │
+│   ├── repositories/
+│   │   ├── exam_repository.py     # ExamRepository — SQL via Core, rows -> domain DTOs (dataclass)
+│   │   ├── user_repository.py     # UserRepository
+│   │   └── attempt_repository.py  # AttemptRepository
 │   │
 │   ├── infras/
 │   │   ├── db/
 │   │   │   ├── tables.py         # SQLAlchemy Core `Table` definitions (schema)
-│   │   │   ├── engine.py         # engine/session/connection setup
-│   │   │   ├── exam_repository.py     # SQL via Core, rows -> domain DTOs (dataclass)
-│   │   │   ├── user_repository.py
-│   │   │   └── attempt_repository.py
+│   │   │   └── engine.py         # async engine/connection setup
 │   │   └── storage/
 │   │       └── file_storage.py   # local filesystem read/write (implements a utils-facing interface)
 │   │
@@ -63,8 +65,9 @@ backend/
 │           │                      # envelope, etc. — reused across every router
 │           ├── exam.py
 │           ├── attempt.py
-│           └── auth.py            # Pydantic request/response models (API input/output only —
-│                                   # never used inside domain/services)
+│           └── auth.py            # Pydantic request/response models — API contract, accepted
+│                                   # and returned directly by `services` (never by `domain`/
+│                                   # `repositories`, which stay on `domain.models` DTOs)
 │
 ├── tests/                   # test suite, mirrors app/ package layout
 └── pyproject.toml           # dependencies, tooling config
@@ -73,13 +76,14 @@ backend/
 ## Layer Architecture
 
 | Layer      | Responsibility                                                                 | Depends on            |
-|------------|----------------------------------------------------------------------------------|------------------------|
-| `api`      | Parse HTTP request → `shared.schemas`, call a service, map result back to a schema response | `services`, `shared.schemas`, `core.dependencies` |
+|------------|------------------------------------------------------------------------------------|------------------------|
+| `api`      | Parse HTTP request → `shared.schemas`, call a service, forward its schema result as the response (no DTO-to-schema mapping — the service already did it) | `services`, `shared.schemas`, `core.dependencies` |
 | `core`     | Cross-cutting app plumbing: config, security, middleware, DI wiring, exception handler registration | `exceptions`, `shared.schemas.base` |
 | `exceptions` | `AppException` + common subclasses (`ValidationError`, `NotFoundError`, `UnauthorizedError`, `ConflictError`) raised by `domain`/`services` to signal a business-logic failure | — |
-| `domain`   | DTOs (`models`), `enums`, `constants`, and business logic (`rules`) — `rules` functions accept either a full DTO or a narrower `value_objects` protocol, whichever fits | nothing outside `domain`, may raise `exceptions` |
-| `services` | Orchestrate one use case: fetch DTOs from repositories, pass them (or a subset) into `rules`, return the resulting DTO | `domain`, `infras` repositories, may raise `exceptions` |
-| `infras`   | Concrete implementations: SQLAlchemy Core tables + repositories (return `domain.models` DTOs), local file storage | `domain.models` |
+| `domain`   | DTOs (`models`), `enums`, `constants`, and business logic (`rules`) — `rules` functions accept either a full DTO or a narrower `value_objects` protocol, whichever fits. Never imports `shared.schemas` | nothing outside `domain`, may raise `exceptions` |
+| `services` | Orchestrate one use case: accept/return `shared.schemas` at the method boundary, fetch DTOs from repositories, pass them (or a subset) into `rules`, then build the result schema. This is the only layer that converts between `domain.models` DTOs and `shared.schemas`. Services and repositories are classes — each service takes its repositories as constructor args, wired per-request in `core.dependencies` | `domain`, `repositories`, `shared.schemas`, may raise `exceptions` |
+| `repositories` | Async SQLAlchemy Core queries against `infras.db.tables`, rows -> `domain.models` DTOs. Never imports `shared.schemas` | `domain.models`, `infras.db` |
+| `infras`   | SQLAlchemy Core table definitions + async engine/connection, local file storage | `domain.models` |
 | `shared`   | Pydantic schemas (API contract, incl. common `schemas.base` shapes) and stateless utility functions/messages, usable from any layer | nothing app-specific   |
 
 ## Request flow example — `GET /api/v1/exams/{exam_code}`
@@ -90,33 +94,81 @@ sequenceDiagram
     participant API as app/api/v1/exams.py
     participant Svc as app/services/exam_service.py
     participant Rules as app/domain/rules
-    participant Repo as app/infras/db/exam_repository.py
+    participant Repo as app/repositories/exam_repository.py
     participant DB as PostgreSQL
 
     Client->>API: GET /exams/{exam_code}
-    API->>Svc: get_exam(exam_code)
-    Svc->>Repo: find_by_code(exam_code)
+    API->>Svc: exam_service.get_exam(exam_code)
+    Svc->>Repo: exam_repository.find_by_code(exam_code)
     Repo->>DB: SELECT (Core query on exam table)
     DB-->>Repo: row(s)
     Repo-->>Svc: Exam DTO (dataclass)
     Svc->>Rules: validate/derive (e.g. compute total_score)
     Rules-->>Svc: Exam DTO
-    Svc-->>API: Exam DTO
-    API-->>Client: shared.schemas.ExamResponse (JSON)
+    Svc-->>API: shared.schemas.ExamDetail (built by the service from the DTO)
+    API-->>Client: ExamDetail (JSON)
 ```
 
-### Application Orchestration Layer — `services` 
+### Application Orchestration Layer — `services`
 
-Holds no business logic of its own. It fetches DTOs from `infras` repositories and drives
-`domain/rules` to fulfill one use case.
+Holds no business logic of its own — that stays in `domain/rules`. Each service is a class that
+takes its repositories as constructor args (wired per-request via `core.dependencies`, one
+instance per request since each gets a fresh DB connection). A service method accepts/returns
+`shared.schemas` types at its boundary, but internally fetches `domain.models` DTOs from
+repositories and drives `domain/rules` with them — it's the one layer allowed to touch both
+worlds, converting DTO -> schema right before returning.
 
 ```python
-# app/services/exam_service.py
-def submit_attempt(exam_code: str, answers: dict[int, str]) -> Attempt:
-    exam = exam_repository.find_by_code(exam_code)   # fetch DTO
-    score = calculate_score(exam, answers)            # delegate to domain rule
-    return attempt_repository.save(exam_code, answers, score)
+# app/services/attempt_service.py
+class AttemptService:
+    def __init__(
+        self, attempt_repository: AttemptRepository, exam_repository: ExamRepository
+    ) -> None:
+        self._attempt_repository = attempt_repository
+        self._exam_repository = exam_repository
+
+    async def submit_attempt(
+        self, user_id: int, body: SubmitAttemptRequest
+    ) -> SubmitAttemptResult:
+        exam = await self._exam_repository.find_by_code(body.exam_code)   # fetch DTO
+        if exam is None:
+            raise NotFoundError(Messages.EXAM_NOT_FOUND.format(exam_code=body.exam_code))
+        total_corrections = count_corrections(exam, body.answers)          # delegate to domain rule
+        score = calculate_score(exam, total_corrections)                   # delegate to domain rule
+        attempt = await self._attempt_repository.save(
+            user_id, body.exam_code, body.attempted_at, body.answers, total_corrections, score
+        )
+        return SubmitAttemptResult(attempt_id=attempt.id, score=attempt.score)
 ```
+
+```python
+# app/repositories/attempt_repository.py — same shape: a class wrapping an AsyncConnection
+class AttemptRepository:
+    def __init__(self, conn: AsyncConnection) -> None:
+        self._conn = conn
+
+    async def save(self, user_id: int, exam_code: str, ...) -> Attempt: ...
+```
+
+`core.dependencies` wires each request's chain — one `Depends` provider per repository/service,
+composed with FastAPI's dependency injection:
+
+```python
+# app/core/dependencies.py
+def get_attempt_repository(conn: DbConnection) -> AttemptRepository:
+    return AttemptRepository(conn)
+
+AttemptRepositoryDep = Annotated[AttemptRepository, Depends(get_attempt_repository)]
+
+def get_attempt_service(
+    attempt_repository: AttemptRepositoryDep, exam_repository: ExamRepositoryDep
+) -> AttemptService:
+    return AttemptService(attempt_repository, exam_repository)
+
+AttemptServiceDep = Annotated[AttemptService, Depends(get_attempt_service)]
+```
+
+Routers then depend on `AttemptServiceDep` directly — never on a repository.
 
 ###  Business Logic Layer — `domain`
 

@@ -10,7 +10,7 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["extractor"]
+members = ["extractor", "backend"]
 
 [dependency-groups]
 dev = [
