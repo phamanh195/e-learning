@@ -1,12 +1,23 @@
-from app.core.config import settings
+from typing import Protocol
 
 
-def build_preview_url(book_code: str, page: int) -> str:
-    """Maps a question's source page to its static asset URL.
+class FileStorage(Protocol):
+    def get_static_url(self, path: str) -> str: ...
 
-    Matches the on-disk layout under `resources/<book_code>/images/page_XXXX.jpg` (see
-    `docs/backend/howto` extraction pipeline output) — one path segment more than the bare
-    example in docs/api_integrations/API_USER_EXAM_TAKING.md, kept in sync with what's actually
-    on disk rather than the doc's shorthand.
-    """
-    return f"{settings.exam_pages_url_prefix}/{book_code}/images/page_{page:04d}.jpg"
+    def get_presigned_view_url(self, path: str, expires_in: int = 3600) -> str: ...
+
+    def get_presigned_upload_url(self, path: str, expires_in: int = 3600) -> str: ...
+
+
+class LocalFileStorage:
+    def __init__(self, url_prefix: str) -> None:
+        self._url_prefix = url_prefix
+
+    def get_static_url(self, path: str) -> str:
+        return f"{self._url_prefix}/{path}"
+
+    def get_presigned_view_url(self, path: str, expires_in: int = 3600) -> str:
+        raise NotImplementedError
+
+    def get_presigned_upload_url(self, path: str, expires_in: int = 3600) -> str:
+        raise NotImplementedError

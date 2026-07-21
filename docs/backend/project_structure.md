@@ -36,8 +36,9 @@ backend/
 │   │   ├── models/               # DTOs (dataclass): Exam, Attempt, User, Question — plain data, no I/O
 │   │   ├── value_objects/       # Protocols describing just the fields a rule function needs,
 │   │   │                        # not a full DTO (see "value_objects" explanation below)
-│   │   └── rules/                # pure business logic/validation (e.g. scoring rules, attempt
-│   │                              # state transitions) — takes/returns DTOs or value_objects, no DB or HTTP
+│   │   └── rules/                # pure business logic/validation (e.g. scoring rules, exam page
+│   │                              # preview path convention, attempt state transitions) —
+│   │                              # takes/returns DTOs or value_objects, no DB or HTTP
 │   │
 │   ├── services/
 │   │   ├── exam_service.py      # ExamService — orchestrates domain rules + repositories for exam use cases
@@ -54,7 +55,8 @@ backend/
 │   │   │   ├── tables.py         # SQLAlchemy Core `Table` definitions (schema)
 │   │   │   └── engine.py         # async engine/connection setup
 │   │   └── storage/
-│   │       └── file_storage.py   # local filesystem read/write (implements a utils-facing interface)
+│   │       └── file_storage.py   # FileStorage protocol (static/presigned view/upload URLs) +
+│   │                              # LocalFileStorage implementation
 │   │
 │   └── shared/
 │       ├── utils/                # generic helpers (pagination, datetime, id generation)
@@ -83,7 +85,7 @@ backend/
 | `domain`   | DTOs (`models`), `enums`, `constants`, and business logic (`rules`) — `rules` functions accept either a full DTO or a narrower `value_objects` protocol, whichever fits. Never imports `shared.schemas` | nothing outside `domain`, may raise `exceptions` |
 | `services` | Orchestrate one use case: accept/return `shared.schemas` at the method boundary, fetch DTOs from repositories, pass them (or a subset) into `rules`, then build the result schema. This is the only layer that converts between `domain.models` DTOs and `shared.schemas`. Services and repositories are classes — each service takes its repositories as constructor args, wired per-request in `core.dependencies` | `domain`, `repositories`, `shared.schemas`, may raise `exceptions` |
 | `repositories` | Async SQLAlchemy Core queries against `infras.db.tables`, rows -> `domain.models` DTOs. Never imports `shared.schemas` | `domain.models`, `infras.db` |
-| `infras`   | SQLAlchemy Core table definitions + async engine/connection, local file storage | `domain.models` |
+| `infras`   | SQLAlchemy Core table definitions + async engine/connection, `FileStorage` implementations (e.g. `LocalFileStorage`) | `domain.models` |
 | `shared`   | Pydantic schemas (API contract, incl. common `schemas.base` shapes) and stateless utility functions/messages, usable from any layer | nothing app-specific   |
 
 ## Request flow example — `GET /api/v1/exams/{exam_code}`

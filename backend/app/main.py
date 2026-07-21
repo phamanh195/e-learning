@@ -12,8 +12,16 @@ setup_middleware(app)
 register_exception_handlers(app)
 app.include_router(api_router)
 
+settings.static_dir.mkdir(parents=True, exist_ok=True)
+settings.media_dir.mkdir(parents=True, exist_ok=True)
+
 app.mount(
-    settings.exam_pages_url_prefix,
-    StaticFiles(directory=settings.exam_pages_storage_path),
-    name="exam-pages",
+    settings.static_url,
+    StaticFiles(directory=settings.static_dir),
+    name="static",
+)
+app.mount(
+    settings.media_url,
+    StaticFiles(directory=settings.media_dir),
+    name="media",
 )

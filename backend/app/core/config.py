@@ -22,8 +22,11 @@ class Settings(BaseSettings):
     refresh_token_cookie_path: str = "/api/auth"
     refresh_token_cookie_secure: bool = True
 
-    exam_pages_storage_path: Path = Path("../resources")
-    exam_pages_url_prefix: str = "/exam-pages"
+    static_dir: Path = Path("../.static")
+    static_url: str = "/static"
+
+    media_dir: Path = Path("../.media")
+    media_url: str = "/media"
 
     cors_allow_origins: list[str] = ["http://localhost:3000"]
 

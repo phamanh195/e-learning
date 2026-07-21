@@ -6,7 +6,9 @@ envs/*.env
 envs/*.env.docker
 !envs/*.example
 
-# OCR cache (large, regenerable)
+# Local storages
+.static/
+.media/
 resources/
 
 # Python

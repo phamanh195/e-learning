@@ -1,7 +1,8 @@
 from app.domain.constants.pagination import DEFAULT_BOOK_PAGE_SIZE, MAX_BOOK_PAGE_SIZE
+from app.domain.rules.preview import question_page_path
 from app.domain.rules.scoring import correct_percent
 from app.exceptions import NotFoundError
-from app.infras.storage.file_storage import build_preview_url
+from app.infras.storage.file_storage import FileStorage
 from app.repositories.attempt_repository import AttemptRepository
 from app.repositories.exam_repository import ExamRepository
 from app.shared.messages import Messages
@@ -12,10 +13,14 @@ from app.shared.utils.pagination import offset as page_offset
 
 class ExamService:
     def __init__(
-        self, exam_repository: ExamRepository, attempt_repository: AttemptRepository
+        self,
+        exam_repository: ExamRepository,
+        attempt_repository: AttemptRepository,
+        file_storage: FileStorage,
     ) -> None:
         self._exam_repository = exam_repository
         self._attempt_repository = attempt_repository
+        self._file_storage = file_storage
 
     async def get_exam(self, exam_code: str) -> ExamDetail:
         exam = await self._exam_repository.find_by_code(exam_code)
@@ -33,7 +38,9 @@ class ExamService:
                 question=question.question,
                 options=question.options,
                 page=question.page,
-                preview_url=build_preview_url(book.book_code, question.page),
+                preview_url=self._file_storage.get_static_url(
+                    question_page_path(book.book_code, question.page)
+                ),
             )
             for question in exam.questions
         ]

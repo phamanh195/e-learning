@@ -1,7 +1,8 @@
 from app.domain.constants.pagination import DEFAULT_ATTEMPT_PAGE_SIZE, MAX_ATTEMPT_PAGE_SIZE
+from app.domain.rules.preview import question_page_path
 from app.domain.rules.scoring import calculate_score, correct_percent, count_corrections
 from app.exceptions import NotFoundError
-from app.infras.storage.file_storage import build_preview_url
+from app.infras.storage.file_storage import FileStorage
 from app.repositories.attempt_repository import AttemptRepository
 from app.repositories.exam_repository import ExamRepository
 from app.shared.messages import Messages
@@ -18,10 +19,14 @@ from app.shared.utils.pagination import offset as page_offset
 
 class AttemptService:
     def __init__(
-        self, attempt_repository: AttemptRepository, exam_repository: ExamRepository
+        self,
+        attempt_repository: AttemptRepository,
+        exam_repository: ExamRepository,
+        file_storage: FileStorage,
     ) -> None:
         self._attempt_repository = attempt_repository
         self._exam_repository = exam_repository
+        self._file_storage = file_storage
 
     async def submit_attempt(self, user_id: int, body: SubmitAttemptRequest) -> SubmitAttemptResult:
         exam = await self._exam_repository.find_by_code(body.exam_code)
@@ -67,7 +72,9 @@ class AttemptService:
                 question=question.question,
                 options=question.options,
                 page=question.page,
-                preview_url=build_preview_url(book.book_code, question.page),
+                preview_url=self._file_storage.get_static_url(
+                    question_page_path(book.book_code, question.page)
+                ),
                 correct_answer=question.correct_answer,
                 explaination=question.explaination,
             )
