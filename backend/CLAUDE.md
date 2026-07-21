@@ -22,6 +22,6 @@ For specific recurring tasks, check [docs/backend/howto/](../docs/backend/howto/
 
 ## Workflow
 
-- Write the code first, then run type checking to confirm it's clean. Don't write tests up front.
+- Write the code first, then run `ruff check` to confirm it's clean. Don't write tests up front.
 - Don't run the app, hit endpoints manually, or write ad-hoc verification scripts — the user reviews the code themselves.
 - After the user reviews and any requested changes are made, they'll ask for tests (integration or unit) as a separate, explicit step — don't add tests preemptively.

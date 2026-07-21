@@ -7,6 +7,13 @@
       "request": "launch",
       "command": "npm run dev",
       "cwd": "${workspaceFolder}/frontend"
+    },
+    {
+      "name": "Backend: uv run uvicorn",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "uv run uvicorn app.main:app --reload",
+      "cwd": "${workspaceFolder}/backend"
     }
   ]
 }

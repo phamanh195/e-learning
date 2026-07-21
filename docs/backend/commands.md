@@ -1,8 +1,17 @@
 # Backend Commands
 
-Quick reference for running the backend, applying schema changes, and running tests. See
+Command reference for the backend. Look up what you need; see
 [project_structure.md](project_structure.md) for source layout and
 [howto/design_test_cases.md](howto/design_test_cases.md) for what belongs in each test type.
+
+All commands run from `backend/` unless noted otherwise.
+
+- [Setup](#setup)
+- [Run](#run)
+- [Lint](#lint)
+- [Migrations](#migrations)
+- [CLI](#cli)
+- [Tests](#tests)
 
 ## Setup
 
@@ -14,34 +23,28 @@ cp ../envs/backend.env.example ../envs/backend.env   # fill in DATABASE_URL, JWT
 
 ## Run
 
-Start Postgres (and Redis, if used by workers) via docker-compose from the repo root:
-
 ```bash
+# From repo root — start Postgres (and Redis, if used by workers)
 docker compose up -d postgres
-```
 
-Then run the API with auto-reload:
-
-```bash
-cd backend
+# API with auto-reload
 uv run uvicorn app.main:app --reload
+
+# Full stack (postgres, backend, worker, frontend) in containers, from repo root
+docker compose up
 ```
 
-Or run the full stack (postgres, backend, worker, frontend) in containers:
+## Lint
 
 ```bash
-docker compose up
+uv run ruff check
 ```
 
 ## Migrations
 
-There's no migration tool (Alembic, etc.) yet — the schema is the set of SQLAlchemy Core
-`Table` definitions in [tables.py](../../backend/app/infras/db/tables.py), and tests apply it
-with `metadata.create_all`/`drop_all` against the test database on every run (see
-[conftest.py](../../backend/tests/conftest.py)).
-
-To (re)create the schema against your local dev database (`DATABASE_URL` in
-`envs/backend.env`), run this from `backend/`:
+There's no migration tool (Alembic, etc.) yet — this (re)creates the schema against your local
+dev database (`DATABASE_URL` in `envs/backend.env`) from the `Table` definitions in
+[tables.py](../../backend/app/infras/db/tables.py):
 
 ```bash
 uv run python -c "
@@ -55,19 +58,26 @@ with engine.begin() as conn:
 "
 ```
 
-This is additive (`create_all` skips tables that already exist). To reset the schema, drop the
-tables first with `metadata.drop_all(conn)` before `create_all`, or drop/recreate the database.
+`create_all` is additive and skips tables that already exist. To reset the schema, call
+`metadata.drop_all(conn)` before `create_all`, or drop/recreate the database.
 
-When adding or changing a table, edit `tables.py` directly — there's no migration file to
-generate.
+## CLI
+
+Operator-facing commands, defined in [`backend/cli/`](../../backend/cli):
+
+```bash
+# List available commands
+uv run python -m cli --help
+
+# Create a user (prompts for a password with hidden/confirmed input if --password is omitted)
+uv run python -m cli create-user <username>
+```
 
 ## Tests
 
 Tests need a reachable Postgres — start it once with `docker compose up -d postgres`. The test
 suite creates/drops its own database (`toeic_test` by default) automatically; override with
 `TEST_DATABASE_URL` if needed.
-
-Run from `backend/`:
 
 ```bash
 # Full suite (integration + unit)
