@@ -26,3 +26,6 @@ frontend/node_modules/
 
 # Docker volumes
 postgres_data/
+
+# Alembic migration files (generated locally, not tracked)
+backend/alembic/versions/*.py

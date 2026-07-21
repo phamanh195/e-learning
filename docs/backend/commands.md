@@ -42,24 +42,29 @@ uv run ruff check
 
 ## Migrations
 
-There's no migration tool (Alembic, etc.) yet — this (re)creates the schema against your local
-dev database (`DATABASE_URL` in `envs/backend.env`) from the `Table` definitions in
+Schema changes are managed with Alembic against your local dev database (`DATABASE_URL` in
+`envs/backend.env`), reading `Table` definitions from
 [tables.py](../../backend/app/infras/db/tables.py):
 
 ```bash
-uv run python -c "
-from sqlalchemy import create_engine
-from app.core.config import settings
-from app.infras.db.tables import metadata
+# Apply all pending migrations
+uv run alembic upgrade head
 
-engine = create_engine(settings.database_url)
-with engine.begin() as conn:
-    metadata.create_all(conn)
-"
+# Generate a migration from changes made to tables.py
+uv run alembic revision --autogenerate -m "add foo column"
+
+# Roll back the last migration
+uv run alembic downgrade -1
+
+# Show current revision / full history
+uv run alembic current
+uv run alembic history
 ```
 
-`create_all` is additive and skips tables that already exist. To reset the schema, call
-`metadata.drop_all(conn)` before `create_all`, or drop/recreate the database.
+Autogenerate diffs `tables.py` against the live database, so run `upgrade head` first if the
+database isn't already current. Always review the generated migration file under
+`alembic/versions/` before applying it. That directory is gitignored — each developer generates
+and applies migrations locally rather than committing them.
 
 ## CLI
 
