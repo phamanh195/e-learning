@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../../components/Button/Button'
 import { TextInput } from '../../components/TextInput/TextInput'
@@ -18,6 +19,7 @@ const PAGE_SIZE_OPTIONS = [5, 10, 15, 20]
 export function ExamList() {
   usePageBreadcrumb({ title: 'Exam Library' })
   const navigate = useNavigate()
+  const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(DEFAULT_EXAM_LIST_PAGE_SIZE)
@@ -41,11 +43,26 @@ export function ExamList() {
     }
   }, [search, page, pageSize])
 
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setSearch(searchInput)
+      setPage(1)
+    }, 1000)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [searchInput])
+
   const totalPages = Math.max(1, Math.ceil(totalBooks / pageSize))
 
   function handleSearchChange(value: string) {
-    setSearch(value)
-    setPage(1)
+    setSearchInput(value)
+  }
+
+  function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Enter') {
+      setSearch(searchInput)
+      setPage(1)
+    }
   }
 
   function handlePageSizeChange(value: number) {
@@ -57,8 +74,9 @@ export function ExamList() {
     navigate(`/exams/${examCode}/take`)
   }
 
-  function handleViewHistory(examCode: string) {
-    navigate(`/attempt-history?examCode=${encodeURIComponent(examCode)}`)
+  function handleViewHistory(bookCode: string, examCode: string) {
+    const params = new URLSearchParams({ bookCode, examCode })
+    navigate(`/attempt-history?${params.toString()}`)
   }
 
   return (
@@ -67,8 +85,9 @@ export function ExamList() {
         <TextInput
           label="Search book"
           placeholder="Search book..."
-          value={search}
+          value={searchInput}
           onChange={(event) => handleSearchChange(event.target.value)}
+          onKeyDown={handleSearchKeyDown}
         />
       </div>
 
@@ -114,7 +133,7 @@ export function ExamList() {
                     {exam.taken && (
                       <Button
                         variant="secondary"
-                        onClick={() => handleViewHistory(exam.examCode)}
+                        onClick={() => handleViewHistory(book.bookCode, exam.examCode)}
                       >
                         View history
                       </Button>

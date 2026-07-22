@@ -138,6 +138,17 @@
   color: var(--color-primary);
   font-weight: 500;
   white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.questionHighlight {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  transition: outline-color 0.2s ease;
 }
 
 .body {
@@ -196,6 +207,11 @@
   font-weight: 500;
   color: var(--color-ink);
   margin: 0;
+}
+
+.questionId {
+  font-weight: 700;
+  color: var(--color-primary);
 }
 
 .choices {
@@ -306,10 +322,41 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--color-ink);
+  background-color: rgba(20, 20, 19, 0.35);
   pointer-events: none;
+}
+
+.pauseCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300px;
+  max-width: calc(100% - var(--space-xl));
+  padding: var(--space-xl);
+  background-color: var(--color-canvas);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgba(20, 20, 19, 0.18);
+  text-align: center;
+  pointer-events: auto;
+}
+
+.pauseIcon {
+  font-size: 32px;
+  margin-bottom: var(--space-sm);
+}
+
+.pauseTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  margin: 0 0 var(--space-xs);
+}
+
+.pauseSubtitle {
+  font-size: 14px;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin: 0 0 var(--space-lg);
 }
 
 .resultOverlay {
@@ -338,13 +385,49 @@
   margin: 0 0 var(--space-md);
 }
 
-.resultScore {
-  font-size: 16px;
-  color: var(--color-ink);
-  margin: 0 0 var(--space-xxs);
+.resultPie {
+  --result-pie-fraction: 0;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto var(--space-lg);
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-primary) calc(var(--result-pie-fraction) * 360deg),
+    var(--color-primary-disabled) 0
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resultPieCenter {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  background-color: var(--color-canvas);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .resultToeic {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.resultToeicLabel {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--color-muted);
+}
+
+.resultScore {
   font-size: 14px;
   color: var(--color-muted);
   margin: 0 0 var(--space-lg);

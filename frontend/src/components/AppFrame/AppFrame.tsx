@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { BackButton } from '../BackButton/BackButton'
-import { clearSession, getSession } from '../../lib/auth'
+import { getUsername, logout } from '../../lib/auth'
 import { PageMetaProvider, usePageMetaContext } from '../../lib/pageMeta'
 import styles from './AppFrame.module.css'
 
@@ -52,13 +52,12 @@ function AppFrameContent() {
   const navigate = useNavigate()
   const { breadcrumb, setLeftEl, setCenterEl, setActionsEl } = usePageMetaContext()
 
-  const session = getSession()
-  const displayName = session?.email?.split('@')[0] ?? 'Guest'
+  const displayName = getUsername() ?? 'Account'
   const initial = displayName.charAt(0).toUpperCase()
 
-  function handleLogout() {
-    clearSession()
+  async function handleLogout() {
     setMenuOpen(false)
+    await logout()
     navigate('/login')
   }
 

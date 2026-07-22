@@ -1,44 +1,47 @@
-import { apiFetch } from './api'
+import { apiFetch, bootstrapSession, getAccessToken, setAccessToken } from './api'
 
 export interface LoginCredentials {
-  email: string
+  username: string
   password: string
 }
 
-export interface LoginResponse {
-  token: string
+interface AccessTokenData {
+  access_token: string
 }
 
-export interface Session {
-  token: string
-  email: string
-}
+// `user.username` is the only credential column the backend has — there's no `/me`
+// endpoint, so this is the only place the display name comes from. It's lost on a
+// cookie-restored session (page refresh), which falls back to `getUsername() == null`.
+let currentUsername: string | null = null
 
-const SESSION_KEY = 'e-learning:session'
-
-export async function login(credentials: LoginCredentials): Promise<LoginResponse> {
-  const response = await apiFetch<LoginResponse>('/auth/login', {
+export async function login(credentials: LoginCredentials): Promise<void> {
+  const response = await apiFetch<{ data: AccessTokenData }>('/auth/login', {
     method: 'POST',
     body: JSON.stringify(credentials),
   })
-  saveSession({ token: response.token, email: credentials.email })
-  return response
+  setAccessToken(response.data.access_token)
+  currentUsername = credentials.username
 }
 
-export function saveSession(session: Session) {
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session))
-}
-
-export function getSession(): Session | null {
-  const raw = localStorage.getItem(SESSION_KEY)
-  if (!raw) return null
+export async function logout(): Promise<void> {
   try {
-    return JSON.parse(raw) as Session
-  } catch {
-    return null
+    await apiFetch('/auth/logout', { method: 'POST' })
+  } finally {
+    setAccessToken(null)
+    currentUsername = null
   }
 }
 
-export function clearSession() {
-  localStorage.removeItem(SESSION_KEY)
+// Call once on app startup to recover a session from the refresh cookie.
+export async function restoreSession(): Promise<boolean> {
+  const token = await bootstrapSession()
+  return token !== null
+}
+
+export function isAuthenticated(): boolean {
+  return getAccessToken() !== null
+}
+
+export function getUsername(): string | null {
+  return currentUsername
 }

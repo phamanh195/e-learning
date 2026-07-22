@@ -3,17 +3,18 @@ import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Button } from '../../components/Button/Button'
 import { TextInput } from '../../components/TextInput/TextInput'
+import { ApiError } from '../../lib/api'
 import { login } from '../../lib/auth'
 import styles from './Login.module.css'
 
 interface FieldErrors {
-  email?: string
+  username?: string
   password?: string
 }
 
 export function Login() {
   const navigate = useNavigate()
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState('')
@@ -24,17 +25,17 @@ export function Login() {
     setFormError('')
 
     const errors: FieldErrors = {}
-    if (!email.trim()) errors.email = 'Email is required'
+    if (!username.trim()) errors.username = 'Username is required'
     if (!password) errors.password = 'Password is required'
     setFieldErrors(errors)
-    if (errors.email || errors.password) return
+    if (errors.username || errors.password) return
 
     setIsSubmitting(true)
     try {
-      await login({ email, password })
+      await login({ username, password })
       navigate('/exams')
-    } catch {
-      setFormError('Invalid email or password')
+    } catch (error) {
+      setFormError(error instanceof ApiError ? error.message : 'Invalid username or password')
     } finally {
       setIsSubmitting(false)
     }
@@ -46,12 +47,12 @@ export function Login() {
         <h1 className={styles.title}>Login</h1>
 
         <TextInput
-          label="Email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          error={fieldErrors.email}
-          autoComplete="email"
+          label="Username"
+          type="text"
+          value={username}
+          onChange={(event) => setUsername(event.target.value)}
+          error={fieldErrors.username}
+          autoComplete="username"
         />
 
         <TextInput

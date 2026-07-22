@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate, useParams } from 'react-router-dom'
 import { BackButton } from '../../components/BackButton/BackButton'
 import { Button } from '../../components/Button/Button'
 import { ConfirmModal } from '../../components/ConfirmModal/ConfirmModal'
-import { findAttemptRecordById } from '../../lib/attemptHistory'
+import { QuestionOverviewModal } from '../../components/QuestionOverviewModal/QuestionOverviewModal'
 import {
   fetchAttemptReviewDetail,
   fetchExamDetail,
@@ -36,6 +37,7 @@ interface ExamWorkspaceProps {
   previewRatio: number
   onSplitterPointerDown: () => void
   disabled?: boolean
+  onResume?: () => void
   // In Progress: user is picking answers. Review: answers are fixed and graded.
   answers: AttemptAnswers
   onSelectAnswer?: (questionId: number, optionKey: string) => void
@@ -47,6 +49,7 @@ function ExamWorkspace({
   previewRatio,
   onSplitterPointerDown,
   disabled = false,
+  onResume,
   answers,
   onSelectAnswer,
   reviewMode = false,
@@ -57,6 +60,7 @@ function ExamWorkspace({
   const allPages = useMemo(() => groupQuestionsByPage(questions), [questions])
 
   const [selectedPart, setSelectedPart] = useState(() => parts[0]?.part ?? 0)
+  const [showOverview, setShowOverview] = useState(false)
   const activePart = parts.find((candidate) => candidate.part === selectedPart) ?? parts[0]
 
   const partQuestions = useMemo(
@@ -65,6 +69,7 @@ function ExamWorkspace({
   )
   const partPages = useMemo(() => groupQuestionsByPage(partQuestions), [partQuestions])
   const answeredInPart = partQuestions.filter((question) => Boolean(answers[question.id])).length
+  const correctInPart = partQuestions.filter((question) => answers[question.id] === question.correctAnswer).length
 
   // Preview page numbers are shown relative to each part (Page 1, 2, ... within that
   // part) rather than the exam-wide page number, since that's what the user navigates by.
@@ -78,6 +83,30 @@ function ExamWorkspace({
     }
     return map
   }, [allPages])
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key.toLowerCase() !== 'q' || event.ctrlKey || event.metaKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      const isTextEntry =
+        target?.tagName === 'TEXTAREA' ||
+        target?.isContentEditable ||
+        (target?.tagName === 'INPUT' && (target as HTMLInputElement).type !== 'radio')
+      if (isTextEntry) return
+      setShowOverview((current) => !current)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  function handleJumpToQuestion(questionId: number) {
+    setShowOverview(false)
+    const element = document.getElementById(`question-${questionId}`)
+    if (!element) return
+    element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    element.classList.add(styles.questionHighlight)
+    window.setTimeout(() => element.classList.remove(styles.questionHighlight), 1500)
+  }
 
   if (!activePart) return null
 
@@ -99,9 +128,14 @@ function ExamWorkspace({
 
         <div className={styles.partInfo}>
           <span className={styles.partInfoDescription}>{activePart.description}</span>
-          <span className={styles.partInfoProgress}>
-            {answeredInPart}/{partQuestions.length} answered
-          </span>
+          <button
+            type="button"
+            className={styles.partInfoProgress}
+            onClick={() => setShowOverview(true)}
+            title="Toggle question overview (shortcut: Q)"
+          >
+            {reviewMode ? correctInPart : answeredInPart}/{partQuestions.length} {reviewMode ? 'correct' : 'answered'}
+          </button>
         </div>
       </div>
 
@@ -122,8 +156,10 @@ function ExamWorkspace({
                   const selected = answers[question.id]
 
                   return (
-                    <div key={question.id} className={styles.questionBlock}>
-                      <p className={styles.questionText}>{question.question}</p>
+                    <div key={question.id} id={`question-${question.id}`} className={styles.questionBlock}>
+                      <p className={styles.questionText}>
+                        <span className={styles.questionId}>{question.id}.</span> {question.question}
+                      </p>
                       <div className={styles.choices}>
                         {Object.entries(question.options).map(([key, text]) => {
                           if (reviewMode) {
@@ -205,10 +241,30 @@ function ExamWorkspace({
 
         {disabled && (
           <div className={styles.pauseOverlay}>
-            <span>⏸ Paused — click Resume to continue</span>
+            <div className={styles.pauseCard}>
+              <span className={styles.pauseIcon}>⏸</span>
+              <h2 className={styles.pauseTitle}>Exam Paused</h2>
+              <p className={styles.pauseSubtitle}>Your timer is stopped. Resume when you're ready to continue.</p>
+              {onResume && (
+                <Button variant="primary" onClick={onResume}>
+                  Resume
+                </Button>
+              )}
+            </div>
           </div>
         )}
       </div>
+
+      {showOverview && (
+        <QuestionOverviewModal
+          title={`Part ${activePart.part} — ${activePart.name}`}
+          questions={partQuestions}
+          answers={answers}
+          reviewMode={reviewMode}
+          onClose={() => setShowOverview(false)}
+          onJumpToQuestion={handleJumpToQuestion}
+        />
+      )}
     </div>
   )
 }
@@ -231,6 +287,7 @@ export function ExamTaking() {
 
   const bodyRef = useRef<HTMLDivElement>(null)
   const draggingRef = useRef(false)
+  const attemptedAtRef = useRef<Date | null>(null)
 
   const isReviewEntry = Boolean(attemptIdParam)
   const { leftEl, centerEl, actionsEl } = usePageHeaderPortals()
@@ -249,10 +306,7 @@ export function ExamTaking() {
     async function load() {
       if (attemptIdParam) {
         const attemptId = Number(attemptIdParam)
-        const record = findAttemptRecordById(attemptId)
-        const examCode = record?.examCode ?? examCodeParam
-        if (!examCode) return
-        const detail = await fetchAttemptReviewDetail(attemptId, examCode)
+        const detail = await fetchAttemptReviewDetail(attemptId)
         if (cancelled) return
         setReviewData(detail)
         setAnswers(detail.answers)
@@ -288,7 +342,8 @@ export function ExamTaking() {
   const handleAutoSubmit = useCallback(async () => {
     if (!exam || submitting) return
     setSubmitting(true)
-    const submitResult = await submitExamAttempt(exam, answers)
+    const attemptedAt = attemptedAtRef.current ?? new Date()
+    const submitResult = await submitExamAttempt(exam, answers, attemptedAt, new Date())
     setResult(submitResult)
     setShowResultModal(true)
     setSubmitting(false)
@@ -304,6 +359,7 @@ export function ExamTaking() {
   const completedCount = useMemo(() => Object.keys(answers).length, [answers])
 
   function handleStart() {
+    attemptedAtRef.current = new Date()
     setMode('in-progress')
   }
 
@@ -344,17 +400,10 @@ export function ExamTaking() {
     setConfirmKind(null)
   }
 
-  function handleCloseResult() {
-    if (!exam || !result) return
+  function handleViewResultDetail() {
+    if (!result) return
     setShowResultModal(false)
-    setReviewData({
-      ...exam,
-      attemptId: result.attemptId,
-      answers,
-      correctCount: result.correctCount,
-      toeicScore: result.toeicScore,
-    })
-    setMode('review')
+    navigate(`/attempts/${result.attemptId}`)
   }
 
   function handleBack() {
@@ -494,6 +543,7 @@ export function ExamTaking() {
           previewRatio={previewRatio}
           onSplitterPointerDown={handleSplitterPointerDown}
           disabled={isPaused}
+          onResume={handleResume}
           answers={answers}
           onSelectAnswer={handleSelectAnswer}
         />
@@ -519,17 +569,24 @@ export function ExamTaking() {
         />
       )}
 
-      {showResultModal && result && (
+      {showResultModal && result && exam && (
         <div className={styles.resultOverlay}>
           <div className={styles.resultModal}>
             <h2 className={styles.resultTitle}>Exam Result</h2>
+            <div
+              className={styles.resultPie}
+              style={{ '--result-pie-fraction': result.toeicScore / exam.totalScore } as CSSProperties}
+            >
+              <div className={styles.resultPieCenter}>
+                <span className={styles.resultToeic}>{result.toeicScore}</span>
+                <span className={styles.resultToeicLabel}>/ {exam.totalScore}</span>
+              </div>
+            </div>
             <p className={styles.resultScore}>
-              Score: {result.correctCount} / {result.totalQuestions} (
-              {Math.round((result.correctCount / result.totalQuestions) * 100)}%)
+              Correct: {result.correctCount} / {result.totalQuestions}
             </p>
-            <p className={styles.resultToeic}>TOEIC Reading: {result.toeicScore}</p>
-            <Button variant="primary" onClick={handleCloseResult}>
-              Close
+            <Button variant="primary" onClick={handleViewResultDetail}>
+              View Detail
             </Button>
           </div>
         </div>

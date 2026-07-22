@@ -5,11 +5,10 @@ import {
   DEFAULT_ATTEMPT_HISTORY_PAGE_SIZE,
   MAX_ATTEMPT_HISTORY_PAGE_SIZE,
   fetchAttemptHistory,
-  findAttemptBookCodeForExam,
   getAttemptBookOptions,
   getAttemptExamOptions,
 } from '../../lib/attemptHistory'
-import type { AttemptExamOption, AttemptRecord } from '../../lib/attemptHistory'
+import type { AttemptBookOption, AttemptExamOption, AttemptRecord } from '../../lib/attemptHistory'
 import { usePageBreadcrumb } from '../../lib/pageMeta'
 import styles from './AttemptHistory.module.css'
 
@@ -19,22 +18,34 @@ export function AttemptHistory() {
   usePageBreadcrumb({ title: 'Attempt History' })
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const preFilterExamCode = searchParams.get('examCode') ?? ''
 
-  const [bookCode, setBookCode] = useState(
-    () => (preFilterExamCode ? findAttemptBookCodeForExam(preFilterExamCode) ?? '' : ''),
-  )
-  const [examCode, setExamCode] = useState(preFilterExamCode)
-  const [examOptions, setExamOptions] = useState<AttemptExamOption[]>(
-    () => (bookCode ? getAttemptExamOptions(bookCode) : []),
-  )
+  const [bookCode, setBookCode] = useState(() => searchParams.get('bookCode') ?? '')
+  const [examCode, setExamCode] = useState(() => searchParams.get('examCode') ?? '')
+  const [bookOptions, setBookOptions] = useState<AttemptBookOption[]>([])
+  const [examOptions, setExamOptions] = useState<AttemptExamOption[]>([])
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(DEFAULT_ATTEMPT_HISTORY_PAGE_SIZE)
   const [attempts, setAttempts] = useState<AttemptRecord[]>([])
   const [totalAttempts, setTotalAttempts] = useState(0)
   const [loading, setLoading] = useState(true)
 
-  const bookOptions = getAttemptBookOptions()
+  useEffect(() => {
+    getAttemptBookOptions().then(setBookOptions)
+  }, [])
+
+  useEffect(() => {
+    if (!bookCode) {
+      setExamOptions([])
+      return
+    }
+    let cancelled = false
+    getAttemptExamOptions(bookCode).then((options) => {
+      if (!cancelled) setExamOptions(options)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [bookCode])
 
   useEffect(() => {
     let cancelled = false
@@ -56,7 +67,6 @@ export function AttemptHistory() {
 
   function handleBookChange(value: string) {
     setBookCode(value)
-    setExamOptions(value ? getAttemptExamOptions(value) : [])
     setExamCode('')
     setPage(1)
   }
