@@ -75,9 +75,7 @@ async def test_get_attempt_detail_returns_full_attempt(client, conn):
     user = await _seed_catalog(conn)
     seeded = await seed_attempt(conn, user_id=user["id"])
 
-    resp = await client.get(
-        f"/api/attempts/{seeded['id']}", headers=auth_headers(user["id"])
-    )
+    resp = await client.get(f"/api/attempts/{seeded['id']}", headers=auth_headers(user["id"]))
 
     assert resp.status_code == 200
     body = resp.json()["data"]

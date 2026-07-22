@@ -1,7 +1,9 @@
 from collections.abc import Sequence
+from dataclasses import asdict
 from typing import Any
 
 from sqlalchemy import Row, func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from app.domain.models.book import Book
@@ -62,13 +64,17 @@ class ExamRepository:
     async def list_exams_for_books(self, book_codes: Sequence[str]) -> list[ExamCatalogEntry]:
         if not book_codes:
             return []
-        stmt = select(
-            exam_table.c.exam_code,
-            exam_table.c.code,
-            exam_table.c.name,
-            exam_table.c.duration_seconds,
-            exam_table.c.total_questions,
-        ).where(exam_table.c.code.in_(book_codes))
+        stmt = (
+            select(
+                exam_table.c.exam_code,
+                exam_table.c.code,
+                exam_table.c.name,
+                exam_table.c.duration_seconds,
+                exam_table.c.total_questions,
+            )
+            .where(exam_table.c.code.in_(book_codes))
+            .order_by(exam_table.c.code, exam_table.c.exam_code)
+        )
         rows = (await self._conn.execute(stmt)).all()
         return [
             ExamCatalogEntry(
@@ -80,3 +86,39 @@ class ExamRepository:
             )
             for row in rows
         ]
+
+    async def upsert_book(self, book_code: str, name: str) -> Book:
+        stmt = (
+            pg_insert(book_table)
+            .values(book_code=book_code, name=name)
+            .on_conflict_do_update(index_elements=[book_table.c.book_code], set_={"name": name})
+            .returning(*book_table.c)
+        )
+        row = (await self._conn.execute(stmt)).one()
+        return _to_book(row)
+
+    async def upsert_exam(
+        self,
+        exam_code: str,
+        book_code: str,
+        name: str,
+        duration_seconds: int,
+        questions: list[Question],
+        total_score: float,
+    ) -> Exam:
+        values = {
+            "code": book_code,
+            "name": name,
+            "duration_seconds": duration_seconds,
+            "questions": [asdict(question) for question in questions],
+            "total_questions": len(questions),
+            "total_score": total_score,
+        }
+        stmt = (
+            pg_insert(exam_table)
+            .values(exam_code=exam_code, **values)
+            .on_conflict_do_update(index_elements=[exam_table.c.exam_code], set_=values)
+            .returning(*exam_table.c)
+        )
+        row = (await self._conn.execute(stmt)).one()
+        return _to_exam(row)

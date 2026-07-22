@@ -1,7 +1,8 @@
 import pytest
 
+from app.domain.models.exam import Question
 from app.repositories.exam_repository import ExamRepository
-from tests.integrations.factories import seed_book, seed_exam
+from tests.integrations.factories import DEFAULT_QUESTION, seed_book, seed_exam
 
 pytestmark = pytest.mark.anyio
 
@@ -56,3 +57,31 @@ async def test_list_exams_for_books_returns_exams(conn):
     exams = await repository.list_exams_for_books(["TOEIC-RC-01"])
 
     assert [exam.exam_code for exam in exams] == ["TOEIC-RC-01-T01"]
+
+
+async def test_upsert_book_creates_book(conn):
+    repository = ExamRepository(conn)
+
+    book = await repository.upsert_book("TOEIC-RC-01", "TOEIC RC Practice 1")
+
+    assert book.book_code == "TOEIC-RC-01"
+    assert book.name == "TOEIC RC Practice 1"
+
+
+async def test_upsert_exam_creates_exam(conn):
+    await seed_book(conn)
+    repository = ExamRepository(conn)
+    questions = [Question(**DEFAULT_QUESTION)]
+
+    exam = await repository.upsert_exam(
+        exam_code="TOEIC-RC-01-T01",
+        book_code="TOEIC-RC-01",
+        name="Test 1",
+        duration_seconds=7200,
+        questions=questions,
+        total_score=990.0,
+    )
+
+    assert exam.exam_code == "TOEIC-RC-01-T01"
+    assert exam.book_code == "TOEIC-RC-01"
+    assert exam.total_questions == 1

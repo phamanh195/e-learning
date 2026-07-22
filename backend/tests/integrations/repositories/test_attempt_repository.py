@@ -75,9 +75,7 @@ async def test_list_latest_completed_by_exam_codes_returns_latest(conn):
     seeded = await seed_attempt(conn, user_id=user["id"])
     repository = AttemptRepository(conn)
 
-    latest = await repository.list_latest_completed_by_exam_codes(
-        user["id"], ["TOEIC-RC-01-T01"]
-    )
+    latest = await repository.list_latest_completed_by_exam_codes(user["id"], ["TOEIC-RC-01-T01"])
 
     assert latest["TOEIC-RC-01-T01"].score == seeded["score"]
 

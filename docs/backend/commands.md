@@ -1,10 +1,12 @@
 # Backend Commands
 
 Command reference for the backend. Look up what you need; see
-[project_structure.md](project_structure.md) for source layout and
-[howto/design_test_cases.md](howto/design_test_cases.md) for what belongs in each test type.
+[project_structure.md](project_structure.md) for source layout,
+[howto/design_test_cases.md](howto/design_test_cases.md) for what belongs in each test type, and
+[howto/create_command.md](howto/create_command.md) for adding a new CLI command.
 
-All commands run from `backend/` unless noted otherwise.
+All commands run from the repo root; `uv` is pointed at the backend project via
+`--directory backend`.
 
 - [Setup](#setup)
 - [Run](#run)
@@ -16,28 +18,27 @@ All commands run from `backend/` unless noted otherwise.
 ## Setup
 
 ```bash
-cd backend
-uv sync
-cp ../envs/backend.env.example ../envs/backend.env   # fill in DATABASE_URL, JWT secret, etc.
+uv sync --directory backend
+cp envs/backend.env.example envs/backend.env   # fill in DATABASE_URL, JWT secret, etc.
 ```
 
 ## Run
 
 ```bash
-# From repo root — start Postgres (and Redis, if used by workers)
+# Start Database
 docker compose up -d postgres
 
 # API with auto-reload
-uv run uvicorn app.main:app --reload
+uv run --directory backend uvicorn app.main:app --reload
 
-# Full stack (postgres, backend, worker, frontend) in containers, from repo root
-docker compose up
+# Full stack (postgres, backend, worker, frontend) in containers
+docker compose up -d
 ```
 
 ## Lint
 
 ```bash
-uv run ruff check
+uv run --directory backend ruff check
 ```
 
 ## Migrations
@@ -48,17 +49,17 @@ Schema changes are managed with Alembic against your local dev database (`DATABA
 
 ```bash
 # Apply all pending migrations
-uv run alembic upgrade head
+uv run --directory backend alembic upgrade head
 
 # Generate a migration from changes made to tables.py
-uv run alembic revision --autogenerate -m "add foo column"
+uv run --directory backend alembic revision --autogenerate -m "add foo column"
 
 # Roll back the last migration
-uv run alembic downgrade -1
+uv run --directory backend alembic downgrade -1
 
 # Show current revision / full history
-uv run alembic current
-uv run alembic history
+uv run --directory backend alembic current
+uv run --directory backend alembic history
 ```
 
 Autogenerate diffs `tables.py` against the live database, so run `upgrade head` first if the
@@ -72,10 +73,18 @@ Operator-facing commands, defined in [`backend/cli/`](../../backend/cli):
 
 ```bash
 # List available commands
-uv run python -m cli --help
+uv run --directory backend python -m cli --help
 
 # Create a user (prompts for a password with hidden/confirmed input if --password is omitted)
-uv run python -m cli create-user <username>
+uv run --directory backend python -m cli create-user <username>
+
+# Import a book's exams from resources/<slug> (metadata.json + tests/*.json) into the database.
+# Upserts the book and each test as an exam, keyed by exam_code — safe to re-run.
+uv run --directory backend python -m cli import-exams <slug>
+uv run --directory backend python -m cli import-exams ets_2026
+
+# Also copy resources/<slug>/images into the static dir (settings.static_dir), skipped by default.
+uv run --directory backend python -m cli import-exams ets_2026 --copy-images
 ```
 
 ## Tests
@@ -86,15 +95,15 @@ suite creates/drops its own database (`toeic_test` by default) automatically; ov
 
 ```bash
 # Full suite (integration + unit)
-uv run pytest
+uv run --directory backend pytest
 
 # Integration only — hits the real test DB (api/ and repositories/)
-uv run pytest tests/integrations
+uv run --directory backend pytest tests/integrations
 
 # Unit only — mocked collaborators, no DB (domain/ and services/)
-uv run pytest tests/unittests
+uv run --directory backend pytest tests/unittests
 
 # A single file or test
-uv run pytest tests/integrations/api/test_exams.py
-uv run pytest tests/integrations/api/test_exams.py::test_get_exam_returns_200
+uv run --directory backend pytest tests/integrations/api/test_exams.py
+uv run --directory backend pytest tests/integrations/api/test_exams.py::test_get_exam_returns_200
 ```
