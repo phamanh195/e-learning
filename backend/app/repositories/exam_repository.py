@@ -12,15 +12,14 @@ from app.infras.db.tables import book_table, exam_table
 
 
 def _to_book(row: Row[Any]) -> Book:
-    return Book(id=row.id, book_code=row.book_code, name=row.name, created_at=row.created_at)
+    return Book(book_code=row.book_code, name=row.name, created_at=row.created_at)
 
 
 def _to_exam(row: Row[Any]) -> Exam:
     questions = [Question(**question) for question in row.questions]
     return Exam(
-        id=row.id,
         exam_code=row.exam_code,
-        book_code=row.code,
+        book_code=row.book_code,
         name=row.name,
         duration_seconds=row.duration_seconds,
         questions=questions,
@@ -67,19 +66,19 @@ class ExamRepository:
         stmt = (
             select(
                 exam_table.c.exam_code,
-                exam_table.c.code,
+                exam_table.c.book_code,
                 exam_table.c.name,
                 exam_table.c.duration_seconds,
                 exam_table.c.total_questions,
             )
-            .where(exam_table.c.code.in_(book_codes))
-            .order_by(exam_table.c.code, exam_table.c.exam_code)
+            .where(exam_table.c.book_code.in_(book_codes))
+            .order_by(exam_table.c.book_code, exam_table.c.exam_code)
         )
         rows = (await self._conn.execute(stmt)).all()
         return [
             ExamCatalogEntry(
                 exam_code=row.exam_code,
-                book_code=row.code,
+                book_code=row.book_code,
                 name=row.name,
                 duration_seconds=row.duration_seconds,
                 total_questions=row.total_questions,
@@ -107,7 +106,7 @@ class ExamRepository:
         total_score: float,
     ) -> Exam:
         values = {
-            "code": book_code,
+            "book_code": book_code,
             "name": name,
             "duration_seconds": duration_seconds,
             "questions": [asdict(question) for question in questions],

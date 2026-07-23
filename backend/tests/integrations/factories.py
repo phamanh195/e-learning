@@ -65,7 +65,7 @@ async def seed_exam(
             insert(exam_table)
             .values(
                 exam_code=exam_code,
-                code=book_code,
+                book_code=book_code,
                 name=name,
                 duration_seconds=duration_seconds,
                 questions=questions,

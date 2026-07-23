@@ -35,8 +35,7 @@ user_table = Table(
 book_table = Table(
     "book",
     metadata,
-    Column("id", BigInteger, primary_key=True),
-    Column("book_code", Text, nullable=False, unique=True),
+    Column("book_code", Text, primary_key=True),
     Column("name", Text, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),
 )
@@ -44,9 +43,8 @@ book_table = Table(
 exam_table = Table(
     "exam",
     metadata,
-    Column("id", BigInteger, primary_key=True),
-    Column("exam_code", Text, nullable=False, unique=True),
-    Column("code", Text, ForeignKey("book.book_code"), nullable=False),
+    Column("exam_code", Text, primary_key=True),
+    Column("book_code", Text, ForeignKey("book.book_code"), nullable=False),
     Column("name", Text, nullable=False),
     Column("duration_seconds", Integer, nullable=False),
     Column("questions", JSONB, nullable=False),

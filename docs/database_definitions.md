@@ -17,16 +17,14 @@ erDiagram
     }
 
     BOOK {
-        bigserial id PK
-        text book_code
+        text book_code PK
         text name
         timestamptz created_at
     }
 
     EXAM {
-        bigserial id PK
-        text exam_code
-        text code FK
+        text exam_code PK
+        text book_code FK
         text name
         int duration_seconds
         jsonb questions
@@ -63,8 +61,7 @@ erDiagram
 
 | Column     | Type        | Constraints              |
 |------------|-------------|---------------------------|
-| id         | bigserial   | PK                        |
-| book_code  | text        | NOT NULL, UNIQUE — e.g. `ets_2026` |
+| book_code  | text        | PK — e.g. `ets_2026`      |
 | name       | text        | NOT NULL                  |
 | created_at | timestamptz | NOT NULL, DEFAULT now()   |
 
@@ -72,9 +69,8 @@ erDiagram
 
 | Column           | Type        | Constraints                                    |
 |------------------|-------------|--------------------------------------------------|
-| id               | bigserial   | PK                                                |
-| exam_code        | text        | NOT NULL, UNIQUE — e.g. `ets_2026_01`             |
-| code             | text        | NOT NULL, FK -> book.book_code                    |
+| exam_code        | text        | PK — e.g. `ets_2026_01`                           |
+| book_code        | text        | NOT NULL, FK -> book.book_code                    |
 | name             | text        | NOT NULL                                          |
 | duration_seconds | int         | NOT NULL — time to do exam, in seconds            |
 | questions        | jsonb       | NOT NULL — array of question objects, see below   |

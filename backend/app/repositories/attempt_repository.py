@@ -184,8 +184,7 @@ class AttemptRepository:
         )
         rows = (await self._conn.execute(stmt)).all()
         return [
-            Book(id=row.id, book_code=row.book_code, name=row.name, created_at=row.created_at)
-            for row in rows
+            Book(book_code=row.book_code, name=row.name, created_at=row.created_at) for row in rows
         ]
 
     async def list_distinct_exams_for_user_book(
@@ -194,7 +193,7 @@ class AttemptRepository:
         stmt = (
             select(
                 exam_table.c.exam_code,
-                exam_table.c.code,
+                exam_table.c.book_code,
                 exam_table.c.name,
                 exam_table.c.duration_seconds,
                 exam_table.c.total_questions,
@@ -212,7 +211,7 @@ class AttemptRepository:
         return [
             ExamCatalogEntry(
                 exam_code=row.exam_code,
-                book_code=row.code,
+                book_code=row.book_code,
                 name=row.name,
                 duration_seconds=row.duration_seconds,
                 total_questions=row.total_questions,

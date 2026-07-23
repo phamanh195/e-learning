@@ -27,7 +27,6 @@ class ExamCatalogEntry:
 
 @dataclass(frozen=True, slots=True)
 class Exam:
-    id: int
     exam_code: str
     book_code: str
     name: str
