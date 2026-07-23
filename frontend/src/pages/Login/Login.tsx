@@ -5,6 +5,7 @@ import { Button } from '../../components/Button/Button'
 import { TextInput } from '../../components/TextInput/TextInput'
 import { ApiError } from '../../lib/api'
 import { login } from '../../lib/auth'
+import { useDocumentTitle } from '../../lib/pageTitle'
 import styles from './Login.module.css'
 
 interface FieldErrors {
@@ -13,6 +14,7 @@ interface FieldErrors {
 }
 
 export function Login() {
+  useDocumentTitle('Login')
   const navigate = useNavigate()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { BackButton } from '../BackButton/BackButton'
 import { getUsername, logout } from '../../lib/auth'
 import { PageMetaProvider, usePageMetaContext } from '../../lib/pageMeta'
+import { formatPageTitle, useDocumentTitle } from '../../lib/pageTitle'
 import styles from './AppFrame.module.css'
 
 function ExamLibraryIcon() {
@@ -51,6 +52,7 @@ function AppFrameContent() {
   const [menuOpen, setMenuOpen] = useState(false)
   const navigate = useNavigate()
   const { breadcrumb, setLeftEl, setCenterEl, setActionsEl } = usePageMetaContext()
+  useDocumentTitle(breadcrumb.title)
 
   const displayName = getUsername() ?? 'Account'
   const initial = displayName.charAt(0).toUpperCase()
@@ -127,7 +129,7 @@ function AppFrameContent() {
                   <span className={styles.pagePathSeparator}>›</span>
                 </>
               )}
-              <span>{breadcrumb.title}</span>
+              <span>{formatPageTitle(breadcrumb.title)}</span>
             </div>
           </div>
 

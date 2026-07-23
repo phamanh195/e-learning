@@ -292,8 +292,10 @@ export function ExamTaking() {
   const isReviewEntry = Boolean(attemptIdParam)
   const { leftEl, centerEl, actionsEl } = usePageHeaderPortals()
 
+  const examMeta = exam ?? reviewData
+
   usePageBreadcrumb({
-    title: exam ? `${exam.bookName} — ${exam.examName}` : 'Exam',
+    title: examMeta ? `${examMeta.bookName} — ${examMeta.examName}` : 'Exam',
     parent: { title: isReviewEntry ? 'Attempt History' : 'Exam Library', path: isReviewEntry ? '/attempt-history' : '/exams' },
     // This screen supplies its own Back button (with confirm-modal awareness) via the
     // header left portal, so suppress AppFrame's default one to avoid a duplicate.
