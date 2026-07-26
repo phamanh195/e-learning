@@ -9,20 +9,14 @@ import styles from './AppFrame.module.css'
 function ExamLibraryIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9 5.25v10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
       <path
-        d="M3 3.75C3 3.33579 3.33579 3 3.75 3H9V15H3.75C3.33579 15 3 14.6642 3 14.25V3.75Z"
+        d="M2.25 13.5a0.75 0.75 0 0 1-0.75-0.75V3a0.75 0.75 0 0 1 0.75-0.75h3.75a3 3 0 0 1 3 3 3 3 0 0 1 3-3h3.75a0.75 0.75 0 0 1 0.75 0.75v9.75a0.75 0.75 0 0 1-0.75 0.75h-4.5a2.25 2.25 0 0 0-2.25 2.25 2.25 2.25 0 0 0-2.25-2.25z"
         stroke="currentColor"
         strokeWidth="1.4"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
-        d="M9 3H14.25C14.6642 3 15 3.33579 15 3.75V14.25C15 14.6642 14.6642 15 14.25 15H9"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-      <path d="M5.5 6H6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M5.5 8.5H6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   )
 }
@@ -31,13 +25,30 @@ function AttemptHistoryIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path
-        d="M9 15.5C12.5899 15.5 15.5 12.5899 15.5 9C15.5 5.41015 12.5899 2.5 9 2.5C5.41015 2.5 2.5 5.41015 2.5 9C2.5 10.5768 3.06174 12.0222 3.99479 13.1487"
+        d="M2.25 9a6.75 6.75 0 1 0 6.75-6.75 7.3125 7.3125 0 0 0-5.055 2.055L2.25 6"
         stroke="currentColor"
         strokeWidth="1.4"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <path d="M9 5.5V9L11.5 10.75" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M2 11L3.8 13.3L2.5 15.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2.25 2.25v3.75h3.75" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M9 5.25v3.75l3 1.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function LogoutIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M7 15.5H3.75C3.33579 15.5 3 15.1642 3 14.75V3.25C3 2.83579 3.33579 2.5 3.75 2.5H7"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M11.5 12.5L15 9L11.5 5.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M15 9H7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -106,7 +117,10 @@ function AppFrameContent() {
           {menuOpen && (
             <div className={styles.userMenu}>
               <button type="button" className={styles.logoutButton} onClick={handleLogout}>
-                Logout
+                <span className={styles.logoutIcon}>
+                  <LogoutIcon />
+                </span>
+                <span className={styles.logoutLabel}>Logout</span>
               </button>
             </div>
           )}

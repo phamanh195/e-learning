@@ -21,7 +21,8 @@
 }
 
 .navCollapsed .navItemLabel,
-.navCollapsed .userName {
+.navCollapsed .userName,
+.navCollapsed .logoutLabel {
   display: none;
 }
 
@@ -140,7 +141,9 @@
 }
 
 .logoutButton {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
   width: 100%;
   text-align: left;
   padding: var(--space-sm);
@@ -153,6 +156,15 @@
 
 .logoutButton:hover {
   background-color: var(--color-surface-card);
+}
+
+.logoutIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
 }
 
 .main {
