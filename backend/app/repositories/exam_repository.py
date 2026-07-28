@@ -2,12 +2,12 @@ from collections.abc import Sequence
 from dataclasses import asdict
 from typing import Any
 
-from sqlalchemy import Row, func, select
+from sqlalchemy import Row, delete, func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from app.domain.models.book import Book
-from app.domain.models.exam import Exam, ExamCatalogEntry, Question
+from app.domain.models.exam import Exam, ExamCatalogEntry, Paragraph, Question
 from app.infras.db.tables import book_table, exam_table
 
 
@@ -17,12 +17,14 @@ def _to_book(row: Row[Any]) -> Book:
 
 def _to_exam(row: Row[Any]) -> Exam:
     questions = [Question(**question) for question in row.questions]
+    paragraphs = [Paragraph(**paragraph) for paragraph in row.paragraphs]
     return Exam(
         exam_code=row.exam_code,
         book_code=row.book_code,
         name=row.name,
         duration_seconds=row.duration_seconds,
         questions=questions,
+        paragraphs=paragraphs,
         total_questions=row.total_questions,
         total_score=row.total_score,
         created_at=row.created_at,
@@ -103,6 +105,7 @@ class ExamRepository:
         name: str,
         duration_seconds: int,
         questions: list[Question],
+        paragraphs: list[Paragraph],
         total_score: float,
     ) -> Exam:
         values = {
@@ -110,6 +113,7 @@ class ExamRepository:
             "name": name,
             "duration_seconds": duration_seconds,
             "questions": [asdict(question) for question in questions],
+            "paragraphs": [asdict(paragraph) for paragraph in paragraphs],
             "total_questions": len(questions),
             "total_score": total_score,
         }
@@ -121,3 +125,11 @@ class ExamRepository:
         )
         row = (await self._conn.execute(stmt)).one()
         return _to_exam(row)
+
+    async def delete_all_exams(self) -> int:
+        result = await self._conn.execute(delete(exam_table))
+        return result.rowcount
+
+    async def delete_all_books(self) -> int:
+        result = await self._conn.execute(delete(book_table))
+        return result.rowcount

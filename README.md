@@ -1,6 +1,6 @@
 # e-learning
 
-Monorepo with `extractor/` (TOEIC PDF extraction MCP server), plus planned `backend/` and `frontend/`.
+Monorepo with `backend/` and `frontend/`.
 
 Managed as a uv workspace sharing one venv/lockfile at the root. Setup:
 

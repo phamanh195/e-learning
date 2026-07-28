@@ -53,7 +53,7 @@ def _ensure_database_exists(url: str, attempts: int = 5, delay: float = 1.0) -> 
         admin_engine.dispose()
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(scope="session")
 def _prepared_schema() -> Iterator[None]:
     _ensure_database_exists(TEST_DATABASE_URL)
 
@@ -69,7 +69,7 @@ def _prepared_schema() -> Iterator[None]:
 
 
 @pytest.fixture(scope="session")
-def test_engine():
+def test_engine(_prepared_schema: None):
     engine = create_async_engine(TEST_DATABASE_URL)
     yield engine
 

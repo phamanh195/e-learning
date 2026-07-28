@@ -16,12 +16,12 @@ from app.infras.db.tables import book_table, exam_attempt_table, exam_table, use
 DEFAULT_QUESTION: dict[str, Any] = {
     "id": 1,
     "part": 5,
-    "passage": "",
     "question": "The report ___ by the manager yesterday.",
     "options": {"A": "wrote", "B": "written", "C": "was written", "D": "writes"},
     "correct_answer": "C",
     "page": 12,
     "explaination": "Passive voice is required here.",
+    "paragraph_id": None,
 }
 
 
@@ -57,9 +57,11 @@ async def seed_exam(
     name: str = "Test 1",
     duration_seconds: int = 7200,
     questions: list[dict[str, Any]] | None = None,
+    paragraphs: list[dict[str, Any]] | None = None,
     total_score: float = 990.0,
 ) -> dict[str, Any]:
     questions = questions if questions is not None else [DEFAULT_QUESTION]
+    paragraphs = paragraphs if paragraphs is not None else []
     row = (
         await conn.execute(
             insert(exam_table)
@@ -69,6 +71,7 @@ async def seed_exam(
                 name=name,
                 duration_seconds=duration_seconds,
                 questions=questions,
+                paragraphs=paragraphs,
                 total_questions=len(questions),
                 total_score=total_score,
             )

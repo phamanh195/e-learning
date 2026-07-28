@@ -2,7 +2,7 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Row, func, insert, select
+from sqlalchemy import Row, delete, func, insert, select
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from app.domain.models.attempt import Attempt, AttemptHistoryEntry, AttemptSummary
@@ -70,6 +70,10 @@ class AttemptRepository:
             )
         ).one()
         return _to_attempt(row)
+
+    async def delete_all(self) -> int:
+        result = await self._conn.execute(delete(exam_attempt_table))
+        return result.rowcount
 
     async def find_by_id_and_user(self, attempt_id: int, user_id: int) -> Attempt | None:
         row = (

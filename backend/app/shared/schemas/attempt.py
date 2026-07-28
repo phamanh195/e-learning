@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel
 
-from app.shared.schemas.exam import QuestionWithAnswer
+from app.shared.schemas.exam import ParagraphPublic, QuestionWithAnswer
 
 
 class SubmitAttemptRequest(BaseModel):
@@ -32,6 +32,7 @@ class AttemptDetail(BaseModel):
     completed_at: datetime
     answers: dict[str, str]
     questions: list[QuestionWithAnswer]
+    paragraphs: list[ParagraphPublic]
 
 
 class AttemptListItem(BaseModel):

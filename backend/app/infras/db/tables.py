@@ -48,6 +48,7 @@ exam_table = Table(
     Column("name", Text, nullable=False),
     Column("duration_seconds", Integer, nullable=False),
     Column("questions", JSONB, nullable=False),
+    Column("paragraphs", JSONB, nullable=False, server_default="[]"),
     Column("total_questions", Integer, nullable=False),
     Column("total_score", Float, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False, server_default=func.now()),

@@ -79,6 +79,7 @@ async def test_upsert_exam_creates_exam(conn):
         name="Test 1",
         duration_seconds=7200,
         questions=questions,
+        paragraphs=[],
         total_score=990.0,
     )
 

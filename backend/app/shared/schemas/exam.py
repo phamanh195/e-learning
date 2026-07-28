@@ -3,16 +3,25 @@ from datetime import datetime
 from pydantic import BaseModel
 
 
+class ParagraphPublic(BaseModel):
+    """Shared reading passage — questions reference it via `paragraph_id` (scoped to `part`)."""
+
+    paragraph_id: int
+    part: int
+    paragraph: str
+    related_question_ids: list[int]
+
+
 class QuestionPublic(BaseModel):
     """Question shape returned before an attempt is graded — no answer key."""
 
     id: int
     part: int
-    passage: str
     question: str
     options: dict[str, str]
     page: int
     preview_url: str
+    paragraph_id: int | None
 
 
 class QuestionWithAnswer(QuestionPublic):
@@ -31,6 +40,7 @@ class ExamDetail(BaseModel):
     total_questions: int
     total_score: float
     questions: list[QuestionPublic]
+    paragraphs: list[ParagraphPublic]
 
 
 class ExamSummary(BaseModel):

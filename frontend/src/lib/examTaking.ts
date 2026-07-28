@@ -3,13 +3,20 @@ import { apiFetch } from './api'
 export interface ExamQuestion {
   id: number
   part: number
-  passage: string
   question: string
   options: Record<string, string>
   correctAnswer: string
   page: number
   explaination: string
   previewUrl: string
+  paragraphId: number | null
+}
+
+export interface ExamParagraph {
+  paragraphId: number
+  part: number
+  paragraph: string
+  relatedQuestionIds: number[]
 }
 
 export interface ExamDetail {
@@ -21,6 +28,7 @@ export interface ExamDetail {
   totalQuestions: number
   totalScore: number
   questions: ExamQuestion[]
+  paragraphs: ExamParagraph[]
 }
 
 export interface PartInfo {
@@ -39,16 +47,23 @@ export const PART_LABELS: PartInfo[] = [
 interface QuestionPublicDto {
   id: number
   part: number
-  passage: string
   question: string
   options: Record<string, string>
   page: number
   preview_url: string
+  paragraph_id: number | null
 }
 
 interface QuestionWithAnswerDto extends QuestionPublicDto {
   correct_answer: string
   explaination: string
+}
+
+interface ParagraphPublicDto {
+  paragraph_id: number
+  part: number
+  paragraph: string
+  related_question_ids: number[]
 }
 
 interface ExamDetailDto {
@@ -60,6 +75,7 @@ interface ExamDetailDto {
   total_questions: number
   total_score: number
   questions: QuestionPublicDto[]
+  paragraphs: ParagraphPublicDto[]
 }
 
 function toExamQuestion(dto: QuestionPublicDto | QuestionWithAnswerDto): ExamQuestion {
@@ -67,13 +83,22 @@ function toExamQuestion(dto: QuestionPublicDto | QuestionWithAnswerDto): ExamQue
   return {
     id: dto.id,
     part: dto.part,
-    passage: dto.passage,
     question: dto.question,
     options: dto.options,
     correctAnswer: withAnswer.correct_answer ?? '',
     page: dto.page,
     explaination: withAnswer.explaination ?? '',
     previewUrl: dto.preview_url,
+    paragraphId: dto.paragraph_id,
+  }
+}
+
+function toExamParagraph(dto: ParagraphPublicDto): ExamParagraph {
+  return {
+    paragraphId: dto.paragraph_id,
+    part: dto.part,
+    paragraph: dto.paragraph,
+    relatedQuestionIds: dto.related_question_ids,
   }
 }
 
@@ -90,6 +115,7 @@ export async function fetchExamDetail(examCode: string): Promise<ExamDetail> {
     totalQuestions: dto.total_questions,
     totalScore: dto.total_score,
     questions: dto.questions.map(toExamQuestion),
+    paragraphs: dto.paragraphs.map(toExamParagraph),
   }
 }
 
@@ -195,6 +221,7 @@ interface AttemptDetailDto {
   completed_at: string
   answers: Record<string, string>
   questions: QuestionWithAnswerDto[]
+  paragraphs: ParagraphPublicDto[]
 }
 
 export async function fetchAttemptReviewDetail(attemptId: number): Promise<AttemptReviewDetail> {
@@ -211,6 +238,7 @@ export async function fetchAttemptReviewDetail(attemptId: number): Promise<Attem
     totalQuestions: dto.total_questions,
     totalScore: 0,
     questions: dto.questions.map(toExamQuestion),
+    paragraphs: dto.paragraphs.map(toExamParagraph),
     answers: dto.answers,
     correctCount: dto.total_corrections,
     toeicScore: dto.score,

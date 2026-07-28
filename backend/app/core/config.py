@@ -27,5 +27,7 @@ class Settings(BaseSettings):
 
     cors_allow_origins: list[str] = ["http://localhost:3000"]
 
+    gemini_api_key: str = ""
+
 
 settings = Settings()

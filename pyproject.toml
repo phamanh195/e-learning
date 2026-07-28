@@ -1,7 +1,7 @@
 [project]
 name = "e-learning"
 version = "0.1.0"
-description = "e-learning monorepo — extractor, backend, frontend"
+description = "e-learning monorepo — backend, frontend"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
@@ -10,7 +10,7 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["extractor", "backend"]
+members = ["backend"]
 
 [dependency-groups]
 dev = [

@@ -6,12 +6,20 @@ from datetime import datetime
 class Question:
     id: int
     part: int
-    passage: str
     question: str
     options: dict[str, str]
     correct_answer: str
     page: int
     explaination: str
+    paragraph_id: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class Paragraph:
+    paragraph_id: int
+    part: int
+    paragraph: str
+    related_question_ids: list[int]
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,6 +40,7 @@ class Exam:
     name: str
     duration_seconds: int
     questions: list[Question]
+    paragraphs: list[Paragraph]
     total_questions: int
     total_score: float
     created_at: datetime

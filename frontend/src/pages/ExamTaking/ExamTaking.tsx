@@ -13,7 +13,7 @@ import {
   groupQuestionsByPart,
   submitExamAttempt,
 } from '../../lib/examTaking'
-import type { AttemptAnswers, AttemptReviewDetail, ExamDetail, ExamQuestion, SubmitAttemptResult } from '../../lib/examTaking'
+import type { AttemptAnswers, AttemptReviewDetail, ExamDetail, ExamParagraph, ExamQuestion, SubmitAttemptResult } from '../../lib/examTaking'
 import { usePageBreadcrumb, usePageHeaderPortals } from '../../lib/pageMeta'
 import styles from './ExamTaking.module.css'
 
@@ -34,6 +34,7 @@ function formatTime(totalSeconds: number): string {
 
 interface ExamWorkspaceProps {
   questions: ExamQuestion[]
+  paragraphs: ExamParagraph[]
   previewRatio: number
   onSplitterPointerDown: () => void
   disabled?: boolean
@@ -46,6 +47,7 @@ interface ExamWorkspaceProps {
 
 function ExamWorkspace({
   questions,
+  paragraphs,
   previewRatio,
   onSplitterPointerDown,
   disabled = false,
@@ -54,6 +56,14 @@ function ExamWorkspace({
   onSelectAnswer,
   reviewMode = false,
 }: ExamWorkspaceProps) {
+  const paragraphsByKey = useMemo(() => {
+    const map = new Map<string, ExamParagraph>()
+    for (const paragraph of paragraphs) {
+      map.set(`${paragraph.part}-${paragraph.paragraphId}`, paragraph)
+    }
+    return map
+  }, [paragraphs])
+
   const parts = useMemo(() => groupQuestionsByPart(questions), [questions])
   // All pages stay mounted in the preview pane (see below) so images are never re-fetched
   // when the user switches parts — only their visibility toggles.
@@ -146,7 +156,10 @@ function ExamWorkspace({
         >
           {partPages.map((page) => {
             const pageQuestions = questions.filter((question) => page.questionIds.includes(question.id))
-            const passage = pageQuestions.find((question) => question.passage)?.passage
+            const paragraphQuestion = pageQuestions.find((question) => question.paragraphId !== null)
+            const passage = paragraphQuestion
+              ? paragraphsByKey.get(`${paragraphQuestion.part}-${paragraphQuestion.paragraphId}`)?.paragraph
+              : undefined
 
             return (
               <div key={page.page} className={styles.questionGroup}>
@@ -466,6 +479,7 @@ export function ExamTaking() {
         <div ref={bodyRef} className={styles.bodyWrapper}>
           <ExamWorkspace
             questions={reviewData.questions}
+            paragraphs={reviewData.paragraphs}
             previewRatio={previewRatio}
             onSplitterPointerDown={handleSplitterPointerDown}
             answers={reviewData.answers}
@@ -542,6 +556,7 @@ export function ExamTaking() {
       <div ref={bodyRef} className={styles.bodyWrapper}>
         <ExamWorkspace
           questions={exam.questions}
+          paragraphs={exam.paragraphs}
           previewRatio={previewRatio}
           onSplitterPointerDown={handleSplitterPointerDown}
           disabled={isPaused}

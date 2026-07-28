@@ -105,11 +105,28 @@ Returns exam metadata and questions without the answer key.
       {
         "id": 1,
         "part": 5,
-        "passage": "",
         "question": "The manager asked all staff to submit their reports ______ Friday afternoon.",
         "options": { "A": "by", "B": "among", "C": "into", "D": "onto" },
         "page": 2,
-        "preview_url": "/exam-pages/ets_2026/page_0002.jpg"
+        "preview_url": "/exam-pages/ets_2026/page_0002.jpg",
+        "paragraph_id": null
+      },
+      {
+        "id": 147,
+        "part": 7,
+        "question": "What is the purpose of the email?",
+        "options": { "A": "...", "B": "...", "C": "...", "D": "..." },
+        "page": 118,
+        "preview_url": "/exam-pages/ets_2026/page_0118.jpg",
+        "paragraph_id": 3
+      }
+    ],
+    "paragraphs": [
+      {
+        "paragraph_id": 3,
+        "part": 7,
+        "paragraph": "... markdown passage text ...",
+        "related_question_ids": [147, 148, 149, 150]
       }
     ]
   }
@@ -117,6 +134,12 @@ Returns exam metadata and questions without the answer key.
 ```
 
 `preview_url` is resolved server-side from `questions[].page` to a static asset path.
+
+Reading passages (Part 6/7) are no longer duplicated per question: a shared passage is stored once
+in `paragraphs[]`, and each question that shares it carries a `paragraph_id` pointing at the entry
+with the same `part`. `paragraph_id` is only unique within its `part`, not across the whole exam, so
+join on `(part, paragraph_id)`, not `paragraph_id` alone. Standalone questions (Part 5) always have
+`paragraph_id: null`.
 
 **Errors**: `404 not_found` if `exam_code` doesn't exist.
 
@@ -167,17 +190,27 @@ Returns a completed attempt for Review mode.
       {
         "id": 1,
         "part": 5,
-        "passage": "",
         "question": "...",
         "options": { "A": "by", "B": "among", "C": "into", "D": "onto" },
         "correct_answer": "A",
         "explaination": "\"By\" is used with a deadline to mean \"no later than.\"",
         "page": 2,
-        "preview_url": "/exam-pages/ets_2026/page_0002.jpg"
+        "preview_url": "/exam-pages/ets_2026/page_0002.jpg",
+        "paragraph_id": null
+      }
+    ],
+    "paragraphs": [
+      {
+        "paragraph_id": 3,
+        "part": 7,
+        "paragraph": "... markdown passage text ...",
+        "related_question_ids": [147, 148, 149, 150]
       }
     ]
   }
 }
 ```
+
+Same `questions[].paragraph_id` / `paragraphs[]` split as `GET /api/exams/{exam_code}` above.
 
 **Errors**: `404 not_found` if not the caller's attempt.

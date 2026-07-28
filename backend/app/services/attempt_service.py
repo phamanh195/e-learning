@@ -12,7 +12,12 @@ from app.shared.schemas.attempt import (
     SubmitAttemptRequest,
     SubmitAttemptResult,
 )
-from app.shared.schemas.exam import BookFilterItem, ExamFilterItem, QuestionWithAnswer
+from app.shared.schemas.exam import (
+    BookFilterItem,
+    ExamFilterItem,
+    ParagraphPublic,
+    QuestionWithAnswer,
+)
 from app.shared.utils.pagination import clamp_page_size
 from app.shared.utils.pagination import offset as page_offset
 
@@ -68,17 +73,26 @@ class AttemptService:
             QuestionWithAnswer(
                 id=question.id,
                 part=question.part,
-                passage=question.passage,
                 question=question.question,
                 options=question.options,
                 page=question.page,
                 preview_url=self._file_storage.get_static_url(
                     question_page_path(book.book_code, question.page)
                 ),
+                paragraph_id=question.paragraph_id,
                 correct_answer=question.correct_answer,
                 explaination=question.explaination,
             )
             for question in exam.questions
+        ]
+        paragraphs = [
+            ParagraphPublic(
+                paragraph_id=paragraph.paragraph_id,
+                part=paragraph.part,
+                paragraph=paragraph.paragraph,
+                related_question_ids=paragraph.related_question_ids,
+            )
+            for paragraph in exam.paragraphs
         ]
         return AttemptDetail(
             attempt_id=attempt.id,
@@ -92,6 +106,7 @@ class AttemptService:
             completed_at=attempt.completed_at,  # type: ignore[arg-type]  # only completed attempts are stored
             answers=attempt.answers,
             questions=questions,
+            paragraphs=paragraphs,
         )
 
     async def browse_attempts(

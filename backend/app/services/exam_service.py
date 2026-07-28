@@ -6,7 +6,13 @@ from app.infras.storage.file_storage import FileStorage
 from app.repositories.attempt_repository import AttemptRepository
 from app.repositories.exam_repository import ExamRepository
 from app.shared.messages import Messages
-from app.shared.schemas.exam import BookWithExams, ExamDetail, ExamSummary, QuestionPublic
+from app.shared.schemas.exam import (
+    BookWithExams,
+    ExamDetail,
+    ExamSummary,
+    ParagraphPublic,
+    QuestionPublic,
+)
 from app.shared.utils.pagination import clamp_page_size
 from app.shared.utils.pagination import offset as page_offset
 
@@ -34,15 +40,24 @@ class ExamService:
             QuestionPublic(
                 id=question.id,
                 part=question.part,
-                passage=question.passage,
                 question=question.question,
                 options=question.options,
                 page=question.page,
                 preview_url=self._file_storage.get_static_url(
                     question_page_path(book.book_code, question.page)
                 ),
+                paragraph_id=question.paragraph_id,
             )
             for question in exam.questions
+        ]
+        paragraphs = [
+            ParagraphPublic(
+                paragraph_id=paragraph.paragraph_id,
+                part=paragraph.part,
+                paragraph=paragraph.paragraph,
+                related_question_ids=paragraph.related_question_ids,
+            )
+            for paragraph in exam.paragraphs
         ]
         return ExamDetail(
             exam_code=exam.exam_code,
@@ -53,6 +68,7 @@ class ExamService:
             total_questions=exam.total_questions,
             total_score=exam.total_score,
             questions=questions,
+            paragraphs=paragraphs,
         )
 
     async def browse_books(

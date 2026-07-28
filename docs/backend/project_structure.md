@@ -45,6 +45,15 @@ backend/
 │   │   ├── attempt_service.py   # AttemptService — orchestrates attempt use cases
 │   │   └── auth_service.py      # AuthService — orchestrates auth use cases
 │   │
+│   ├── agents/
+│   │   ├── extractor/                # one subpackage per agent, self-contained
+│   │   │   ├── state.py              # LangGraph state (TypedDict/BaseModel) threaded through the graph
+│   │   │   ├── schemas.py            # pydantic-ai structured-output models (per-node LLM result shapes)
+│   │   │   ├── prompts.py            # instruction/system-prompt constants for this agent's LLM nodes
+│   │   │   ├── nodes.py              # node functions (LLM nodes via pydantic-ai `Agent`, pure-code nodes)
+│   │   │   └── graph.py              # builds/compiles the LangGraph `StateGraph`, exposes `run(...)`
+│   │   └── ...                       # additional agents follow the same shape
+│   │
 │   ├── repositories/
 │   │   ├── exam_repository.py     # ExamRepository — SQL via Core, rows -> domain DTOs (dataclass)
 │   │   ├── user_repository.py     # UserRepository
@@ -54,6 +63,11 @@ backend/
 │   │   ├── db/
 │   │   │   ├── tables.py         # SQLAlchemy Core `Table` definitions (schema)
 │   │   │   └── engine.py         # async engine/connection setup
+│   │   ├── ai/
+│   │   │   └── gemini_client.py   # raw provider client (e.g. AsyncOpenAI pointed at Gemini's
+│   │   │                          # OpenAI-compatible endpoint) — connection/credentials only.
+│   │   │                          # `agents.*` build their own pydantic-ai `Model` from this
+│   │   │                          # client + a model-name constant defined in the node itself
 │   │   └── storage/
 │   │       └── file_storage.py   # FileStorage protocol (static/presigned view/upload URLs) +
 │   │                              # LocalFileStorage implementation
@@ -84,8 +98,9 @@ backend/
 | `exceptions` | `AppException` + common subclasses (`ValidationError`, `NotFoundError`, `UnauthorizedError`, `ConflictError`) raised by `domain`/`services` to signal a business-logic failure | — |
 | `domain`   | DTOs (`models`), `enums`, `constants`, and business logic (`rules`) — `rules` functions accept either a full DTO or a narrower `value_objects` protocol, whichever fits. Never imports `shared.schemas` | nothing outside `domain`, may raise `exceptions` |
 | `services` | Orchestrate one use case: accept/return `shared.schemas` at the method boundary, fetch DTOs from repositories, pass them (or a subset) into `rules`, then build the result schema. This is the only layer that converts between `domain.models` DTOs and `shared.schemas`. Services and repositories are classes — each service takes its repositories as constructor args, wired per-request in `core.dependencies` | `domain`, `repositories`, `shared.schemas`, may raise `exceptions` |
+| `agents`   | LangGraph-orchestrated pipelines; each LLM step is a `pydantic-ai` `Agent` with a Pydantic model as its `output_type`, so structured output validation replaces manual JSON parsing. Each agent is a self-contained subpackage (`state`, `schemas`, `prompts`, `nodes`, `graph`) — see "Agents" below | `domain`, `infras.ai`, `shared`, may raise `exceptions` |
 | `repositories` | Async SQLAlchemy Core queries against `infras.db.tables`, rows -> `domain.models` DTOs. Never imports `shared.schemas` | `domain.models`, `infras.db` |
-| `infras`   | SQLAlchemy Core table definitions + async engine/connection, `FileStorage` implementations (e.g. `LocalFileStorage`) | `domain.models` |
+| `infras`   | SQLAlchemy Core table definitions + async engine/connection, `FileStorage` implementations (e.g. `LocalFileStorage`), AI provider clients + `pydantic-ai` `Model` wrappers (`infras.ai`) | `domain.models` |
 | `shared`   | Pydantic schemas (API contract, incl. common `schemas.base` shapes) and stateless utility functions/messages, usable from any layer | nothing app-specific   |
 
 ## Request flow example — `GET /api/v1/exams/{exam_code}`
@@ -189,3 +204,15 @@ def calculate_score(exam: ScorableExam, answers: dict[int, str]) -> float: ...
 
 See [howto_raise_exception.md](howto_raise_exception.md) for how `exceptions.py`,
 `shared/messages.py`, and `core/exception_handlers.py` fit together when raising an error.
+
+### Agent Layer — `agents`
+
+Each agent (e.g. `agents/extractor`) is a LangGraph pipeline; LLM steps are `pydantic-ai`
+`Agent`s (structured Pydantic output instead of hand-parsed JSON), pure-code steps (aggregation,
+export) are plain functions. `docs/agents/**` holds the pipeline design ("what and why"); the
+subpackage under `app/agents/` is the implementation.
+
+**Instructions** live as string constants in each agent's own `prompts.py`, colocated with the
+`nodes.py` that uses them — reviewed/tested like code, not left to drift in `docs/`. Split into
+`.md` files (loaded via `importlib.resources`) only if a prompt gets too large for a string;
+share across agents via `app/agents/_shared/prompts.py`.

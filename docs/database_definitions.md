@@ -28,6 +28,7 @@ erDiagram
         text name
         int duration_seconds
         jsonb questions
+        jsonb paragraphs
         int total_questions
         float total_score
         timestamptz created_at
@@ -74,6 +75,7 @@ erDiagram
 | name             | text        | NOT NULL                                          |
 | duration_seconds | int         | NOT NULL — time to do exam, in seconds            |
 | questions        | jsonb       | NOT NULL — array of question objects, see below   |
+| paragraphs       | jsonb       | NOT NULL, DEFAULT `[]` — array of paragraph objects, see below |
 | total_questions  | int         | NOT NULL                                          |
 | total_score      | float       | NOT NULL                                          |
 | created_at       | timestamptz | NOT NULL, DEFAULT now()                           |
@@ -85,12 +87,22 @@ erDiagram
 |----------------|-----------------|--------------------------------------------|
 | id             | int             | question id                                |
 | part           | int             | TOEIC part number, e.g. 5, 6, 7            |
-| passage        | text            | passage/reading content (may be empty)     |
 | question       | text            | the question prompt                        |
 | options        | dict[str, str]  | choice key -> choice text, e.g. `{"A": "..."}` |
 | correct_answer | str             | key into `options`                         |
 | page           | int             | source page number                         |
 | explaination   | text            | explanation for the correct answer         |
+| paragraph_id   | int \| null     | links to a `paragraphs[]` entry with the same `part` — null for standalone questions (e.g. Part 5) |
+
+`paragraphs` (jsonb) — array of, one entry per shared reading passage (Part 6/7), stored once
+instead of duplicating the passage text on every question that shares it:
+
+| Field                | Type            | Notes                                    |
+|----------------------|-----------------|--------------------------------------------|
+| paragraph_id         | int             | unique within `part`, not globally unique across the exam — always pair with `part` when joining to a question |
+| part                 | int             | TOEIC part number                          |
+| paragraph            | text (markdown) | the shared passage text                    |
+| related_question_ids | list[int]       | question ids this passage answers          |
 
 ### exam_attempt
 

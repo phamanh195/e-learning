@@ -85,6 +85,18 @@ uv run --directory backend python -m cli import-exams ets_2026
 
 # Also copy resources/<slug>/images into the static dir (settings.static_dir), skipped by default.
 uv run --directory backend python -m cli import-exams ets_2026 --copy-images
+
+# Run the ETS reading extractor agent on a PDF, writing output to resources/<book_slug>/
+# (metadata.json, exams/*.json, images/, a copy of the source PDF). book_link may be a
+# local path or an http(s) URL.
+uv run --directory backend python -m cli extract-reading <book_link> <book_name>
+uv run --directory backend python -m cli extract-reading ~/Downloads/ets_2026.pdf "ETS 2026"
+
+# Delete ALL attempts, exams, and books from the database (prompts for confirmation).
+uv run --directory backend python -m cli clean-data
+
+# Skip the confirmation prompt.
+uv run --directory backend python -m cli clean-data --force
 ```
 
 ## Tests
