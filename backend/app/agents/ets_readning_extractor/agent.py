@@ -23,9 +23,10 @@ class ETSReadingExtractionAgent(BaseAgent[ExtractorState]):
         extract_node: BaseNode[ExtractorState] | None = None,
         aggregate_node: BaseNode[ExtractorState] | None = None,
         export_node: BaseNode[ExtractorState] | None = None,
+        rpm_limit: int | None = None,
     ) -> None:
         self._init_node = init_node or InitNode()
-        self._extract_node = extract_node or ExtractNode()
+        self._extract_node = extract_node or ExtractNode(rpm_limit=rpm_limit)
         self._aggregate_node = aggregate_node or AggregateNode()
         self._export_node = export_node or ExportNode()
 
@@ -38,8 +39,13 @@ class ETSReadingExtractionAgent(BaseAgent[ExtractorState]):
         }
 
 
-async def run(pdf_path: Path, book_name: str, resources_dir: Path) -> ExtractorState:
+async def run(
+    pdf_path: Path,
+    book_name: str,
+    resources_dir: Path,
+    rpm_limit: int | None = None,
+) -> ExtractorState:
     """Run the ETS reading extractor pipeline with default dependencies."""
-    return await ETSReadingExtractionAgent().run(
+    return await ETSReadingExtractionAgent(rpm_limit=rpm_limit).run(
         {"pdf_path": pdf_path, "book_name": book_name, "resources_dir": resources_dir}
     )

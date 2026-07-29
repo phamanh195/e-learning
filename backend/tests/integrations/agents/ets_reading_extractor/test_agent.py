@@ -2,10 +2,10 @@
 export), run against a small real sample PDF and real poppler rasterization.
 
 LLM calls in the extract node are mocked by default via `RecordingReplayAgent`, which replays a
-cached `BatchExtraction` per batch (keyed by page-image content) from this test's own
+cached `BatchExtraction` per batch (keyed by page range) from this test's own
 `fixtures/mock_responses/`. If no cassette exists yet for a batch, it transparently falls back to
-a real Gemini call and caches the result — so the first run against a fresh checkout (or after
-`reading_sample.pdf` changes) needs `GEMINI_API_KEY` set, subsequent runs don't.
+a real OpenAI call and caches the result — so the first run against a fresh checkout (or after
+`reading_sample.pdf` changes) needs `OPENAI_API_KEY` set, subsequent runs don't.
 
 The sample PDF and mock cassettes live under this test's own `fixtures/` folder (small,
 git-tracked) rather than the gitignored `resources/` tree — only the pipeline's own output
@@ -61,13 +61,13 @@ else:
     LLM_MODE = "mock-replay"
 
 LLM_MODE_MESSAGES = {
-    "real-llm": "REAL (ETS_TEST_USE_REAL_LLM=1) — every batch calls Gemini live",
+    "real-llm": "REAL (ETS_TEST_USE_REAL_LLM=1) — every batch calls OpenAI live",
     "mock-regenerate": (
-        "MOCK, regenerating (ETS_TEST_OVERRIDE_MOCK=1) — every batch calls Gemini live and "
+        "MOCK, regenerating (ETS_TEST_OVERRIDE_MOCK=1) — every batch calls OpenAI live and "
         "overwrites its cassette"
     ),
     "mock-record": (
-        "MOCK, recording — no cassette yet, batches call Gemini live and cache the result"
+        "MOCK, recording — no cassette yet, batches call OpenAI live and cache the result"
     ),
     "mock-replay": "MOCK, replaying cached cassettes from fixtures/mock_responses/ — no live calls",
 }
@@ -81,8 +81,8 @@ async def test_ets_reading_extractor_end_to_end(llm_mode: str) -> None:
             "`uv --directory backend run python -m "
             "tests.integrations.agents.ets_reading_extractor.build_sample_pdf`"
         )
-    if NEEDS_REAL_LLM and not settings.gemini_api_key:
-        pytest.skip("GEMINI_API_KEY not set — required to record/refresh mock LLM responses")
+    if NEEDS_REAL_LLM and not settings.openai_api_key:
+        pytest.skip("OPENAI_API_KEY not set — required to record/refresh mock LLM responses")
 
     print(f"\n[ets_reading_extractor test] LLM mode: {LLM_MODE_MESSAGES[llm_mode]}")
 
@@ -114,9 +114,12 @@ async def test_ets_reading_extractor_end_to_end(llm_mode: str) -> None:
 
 
 def _mocked_extract_node() -> ExtractNode:
-    real_agent_factory = ExtractNode()._default_extraction_agent_factory
+    default_node = ExtractNode()
     return ExtractNode(
-        extraction_agent_factory=lambda: RecordingReplayAgent(
-            real_agent_factory, MOCK_DIR, overwrite=OVERRIDE_MOCK
+        extraction_agent_factory=lambda batch: RecordingReplayAgent(
+            lambda: default_node._default_extraction_agent_factory(batch),
+            MOCK_DIR,
+            batch=batch,
+            overwrite=OVERRIDE_MOCK,
         )
     )

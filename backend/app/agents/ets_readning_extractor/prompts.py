@@ -7,9 +7,11 @@ actually present.
 Report, per page in this batch:
 
 1. metadata.exams — a new exam/test boundary, if a page is a test title page (usually a \
-near-blank page containing only a test name like "Test 1"). exam_id must be a slug of the \
-name: lowercase, spaces replaced with underscores ("Test 1" -> "test_1"). rel_start_page is \
-the page number **relative to this batch**, 1-indexed (page 1 of the batch = 1), not the \
+near-blank page containing only a test name like "Test 1"). exam_id must be a normalized \
+slug based only on the test's number, not its exact wording: lowercase, spaces replaced with \
+underscores, leading zeros stripped from the number ("Test 1" -> "test_1", "TEST 01" -> \
+"test_1" — both name the same exam, so both must produce the same exam_id). rel_start_page \
+is the page number **relative to this batch**, 1-indexed (page 1 of the batch = 1), not the \
 absolute book page.
 
 2. metadata.parts — a new TOEIC part boundary (part_id 5, 6, or 7). Same rel_start_page \
@@ -20,9 +22,12 @@ printed question number, question is the question text, options maps "A"/"B"/"C"
 option text, rel_page is the batch-relative page (same convention as above).
 
 4. paragraphs — reading-passage text (Part 6/7) associated with one or more questions. \
-Preserve structure (headings, emails, lists, tables) as markdown in `paragraph`. \
-related_question_ids lists every question_id the passage answers, even if those questions \
-appear on a different page of this batch or outside it.
+Preserve structure (headings, emails, lists, tables) as markdown in `paragraph`. Passages are \
+often printed with a heading in the format "Questions <start id>-<end id>" directly above the \
+passage text — if present, keep this heading as the first line of `paragraph`. \
+related_question_ids lists every question_id the passage answers (i.e. every id in the \
+<start id>-<end id> range when such a heading is present), even if those questions appear on \
+a different page of this batch or outside it.
 
 5. answers — only if this batch contains answer-key pages (typically near the end of the \
 book): for each exam_id found in the answer key, a mapping of question number (as string) \

@@ -1,0 +1,408 @@
+{
+  "metadata": {
+    "exams": [
+      {
+        "name": "Test 1",
+        "exam_id": "test_1",
+        "rel_start_page": 2
+      }
+    ],
+    "parts": [
+      {
+        "part_id": 5,
+        "rel_start_page": 1
+      },
+      {
+        "part_id": 6,
+        "rel_start_page": 3
+      },
+      {
+        "part_id": 7,
+        "rel_start_page": 6
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": 149,
+      "question": "What most likely is Ms. Seang’s job?",
+      "options": {
+        "A": "Glassmaker",
+        "B": "Art instructor",
+        "C": "Beach lifeguard",
+        "D": "Program administrator"
+      },
+      "rel_page": 1
+    },
+    {
+      "question_id": 150,
+      "question": "At 11:23 A.M., what does Ms. Seang imply when she writes, “I have plenty to go around”?",
+      "options": {
+        "A": "She intends to create an extra-large mosaic.",
+        "B": "She has been collecting sea glass for many years.",
+        "C": "She can share her sea glass with all the workshop participants.",
+        "D": "She does not think she will use much of her sea glass."
+      },
+      "rel_page": 1
+    },
+    {
+      "question_id": 151,
+      "question": "What is mentioned about Mr. Norton?",
+      "options": {
+        "A": "He will be attending a sales conference.",
+        "B": "He sent Ms. Correa an office supply request.",
+        "C": "He wrote an article in the September newsletter.",
+        "D": "He will be moving to another company location."
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 152,
+      "question": "What does Ms. Correa ask members of the sales team to do?",
+      "options": {
+        "A": "Send her stories for a newsletter",
+        "B": "Give her names of potential new hires",
+        "C": "Inform her of plans to attend an event",
+        "D": "Help her decorate the office"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 153,
+      "question": "What is the purpose of the article?",
+      "options": {
+        "A": "To report on beach conditions",
+        "B": "To announce a business reopening",
+        "C": "To promote a movie premiere",
+        "D": "To advertise a new restaurant"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 154,
+      "question": "Who is Ms. Flanagan?",
+      "options": {
+        "A": "A town council member",
+        "B": "An event coordinator",
+        "C": "Ms. Lafferty’s business partner",
+        "D": "The writer of the article"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 155,
+      "question": "What is the purpose of the e-mail?",
+      "options": {
+        "A": "To request payment",
+        "B": "To provide operating instructions",
+        "C": "To advertise a new product",
+        "D": "To offer a substitute item"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 156,
+      "question": "What is mentioned about the Belter BTR-1483 telescope?",
+      "options": {
+        "A": "It can only be ordered online.",
+        "B": "It will ship directly from the manufacturer.",
+        "C": "It includes a protective case.",
+        "D": "It is the most expensive telescope of its type."
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 157,
+      "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n“You can see a full list of specifications on our Web site.”",
+      "options": {
+        "A": "[1]",
+        "B": "[2]",
+        "C": "[3]",
+        "D": "[4]"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 158,
+      "question": "What is one purpose of the e-mail?",
+      "options": {
+        "A": "To explain how to use a software program",
+        "B": "To request Ms. Myo’s assistance with a project",
+        "C": "To introduce a new staff member",
+        "D": "To indicate that Mr. Delpit is out of the office"
+      },
+      "rel_page": 5
+    },
+    {
+      "question_id": 159,
+      "question": "What will happen on April 2 ?",
+      "options": {
+        "A": "A job opening will be filled.",
+        "B": "A product will be launched.",
+        "C": "A client meeting will take place.",
+        "D": "A Web site redesign will begin."
+      },
+      "rel_page": 5
+    },
+    {
+      "question_id": 160,
+      "question": "How can people subscribe to a newsletter?",
+      "options": {
+        "A": "By calling Ms. Viswan",
+        "B": "By replying to Mr. Delpit’s e-mail",
+        "C": "By visiting Hamerkoptech’s Web site",
+        "D": "By contacting the customer service department"
+      },
+      "rel_page": 5
+    },
+    {
+      "question_id": 161,
+      "question": "What is one purpose of the article?",
+      "options": {
+        "A": "To discuss a cooking technique",
+        "B": "To report on a corporate merger",
+        "C": "To announce a new product line",
+        "D": "To introduce a recently hired executive"
+      },
+      "rel_page": 6
+    },
+    {
+      "question_id": 162,
+      "question": "The word “just” in paragraph 1, line 8, is closest in meaning to",
+      "options": {
+        "A": "recently",
+        "B": "exactly",
+        "C": "slightly",
+        "D": "only"
+      },
+      "rel_page": 6
+    },
+    {
+      "question_id": 163,
+      "question": "What does Ms. Martens suggest about flash-frozen food?",
+      "options": {
+        "A": "It is less expensive than fresh food.",
+        "B": "It is as nutritious as fresh food.",
+        "C": "It is as easy to ship as fresh food.",
+        "D": "It is less flavorful than fresh food."
+      },
+      "rel_page": 6
+    },
+    {
+      "question_id": 164,
+      "question": "According to the advertisement, who most likely is Ms. Navani?",
+      "options": {
+        "A": "A Karning Creative Designs client",
+        "B": "A business owner",
+        "C": "A photographer",
+        "D": "A real estate agent"
+      },
+      "rel_page": 7
+    },
+    {
+      "question_id": 165,
+      "question": "What is indicated about Karning Creative Designs?",
+      "options": {
+        "A": "Its primary focus is Web design.",
+        "B": "It initially employed two people.",
+        "C": "It was founded by Mr. Tomassin.",
+        "D": "Its staff are permitted to work from home."
+      },
+      "rel_page": 7
+    },
+    {
+      "question_id": 166,
+      "question": "What is required of job applicants?",
+      "options": {
+        "A": "Skill in working with others",
+        "B": "Previous design experience",
+        "C": "A willingness to work on weekends",
+        "D": "An ability to use certain software applications"
+      },
+      "rel_page": 7
+    },
+    {
+      "question_id": 167,
+      "question": "What will happen on March 31 ?",
+      "options": {
+        "A": "A project will begin.",
+        "B": "A deadline will occur.",
+        "C": "A graphic designer will relocate.",
+        "D": "An application form will be made available."
+      },
+      "rel_page": 7
+    },
+    {
+      "question_id": 168,
+      "question": "What does the article mention about Marco’s Italian Restaurant?",
+      "options": {
+        "A": "It is the oldest restaurant in New Haven.",
+        "B": "It is looking for a chef who can cook traditional dishes.",
+        "C": "It needed major renovations.",
+        "D": "It opened in a new location."
+      },
+      "rel_page": 8
+    },
+    {
+      "question_id": 169,
+      "question": "What is indicated about Marco’s Italian Market?",
+      "options": {
+        "A": "It supplies ingredients to Marco’s Italian Restaurant.",
+        "B": "It occasionally hires temporary workers.",
+        "C": "It is scheduled to close in three months.",
+        "D": "It is located next door to Marco’s Italian Restaurant."
+      },
+      "rel_page": 8
+    },
+    {
+      "question_id": 170,
+      "question": "What will happen during the event on June 25 ?",
+      "options": {
+        "A": "The restaurant will reduce its menu prices.",
+        "B": "The restaurant will offer special menu items.",
+        "C": "Mr. Marco will celebrate his retirement.",
+        "D": "The New Haven business community will honor Mr. Marco."
+      },
+      "rel_page": 8
+    },
+    {
+      "question_id": 171,
+      "question": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n“During repairs, some additional dining space was added.”",
+      "options": {
+        "A": "[1]",
+        "B": "[2]",
+        "C": "[3]",
+        "D": "[4]"
+      },
+      "rel_page": 8
+    },
+    {
+      "question_id": 172,
+      "question": "Why did Ms. Barry begin an online chat with Mr. Kubelski?",
+      "options": {
+        "A": "To refer him to a different department",
+        "B": "To decline an invitation",
+        "C": "To issue an apology",
+        "D": "To ask for clarification about a request"
+      },
+      "rel_page": 9
+    },
+    {
+      "question_id": 173,
+      "question": "Who will receive an e-mail from Mr. Kubelski?",
+      "options": {
+        "A": "Account holders in one age-group",
+        "B": "Data analysis team members",
+        "C": "Financial planners",
+        "D": "All Mr. Kubelski’s clients"
+      },
+      "rel_page": 9
+    },
+    {
+      "question_id": 174,
+      "question": "What does Ms. Choi offer to do?",
+      "options": {
+        "A": "Write an e-mail",
+        "B": "Make a change to a form",
+        "C": "Open an account",
+        "D": "Revise a policy"
+      },
+      "rel_page": 9
+    },
+    {
+      "question_id": 175,
+      "question": "At 10:22 A.M., what does Ms. Barry most likely mean when she writes, “There are several projects ahead of yours”?",
+      "options": {
+        "A": "Ms. Barry will move Mr. Kubelski’s request to the end of the queue.",
+        "B": "Ms. Barry will not be able to send out the invitations for Mr. Kubelski.",
+        "C": "Mr. Kubelski’s request will not be the first job Ms. Barry completes.",
+        "D": "Mr. Kubelski will need to assist with other projects first."
+      },
+      "rel_page": 9
+    }
+  ],
+  "paragraphs": [
+    {
+      "paragraph": "Questions 149-150 refer to the following text-message chain.\n\nCarol Barger (10:45 A.M.)\nHello, Ms. Seang.\n\nLeakena Seang (10:55 A.M.)\nGood morning!\n\nCarol Barger (11:15 A.M.)\nWe have fifteen participants enrolled in your mosaic workshop tomorrow. That is five more than last summer. Your workshops get more popular every year! Do you have enough materials on hand for that many participants?\n\nLeakena Seang (11:23 A.M.)\nI have plenty to go around. We’ll be creating mosaic designs using bits of sea glass I collected on my vacation last summer. They are pieces of brown, green, and blue bottles that have washed up on the beach. The sand has smoothed all the sharp edges, so they’re perfectly safe for everyone to use.\n\nCarol Barger (11:30 A.M.)\nSounds good. See you tomorrow at breakfast.",
+      "rel_page": 1,
+      "related_question_ids": [
+        149,
+        150
+      ]
+    },
+    {
+      "paragraph": "Questions 151-152 refer to the following e-mail.\n\n*E-mail*\n\nTo: Sales Team\nFrom: Laura Correa\nDate: 5 October\nSubject: Updates\n\nDear Team,\n\nAs announced in the Brighter Sails September newsletter, our performance has been consistently strong this year. This is an accomplishment we can all be proud of. Please take a moment to congratulate each other. We will continue to dream up new and exciting plans for the future!\n\nIn other news, Jasen Norton will transfer to our Kingston headquarters next month. We are sad to lose Mr. Norton, but we gratefully acknowledge his excellent work and wish him continued success in his new role.\n\nThere will be a farewell luncheon for Mr. Norton on 28 October at 1:00 P.M. in the second-floor conference room. Bring your good cheer and perhaps a story to share. The company will supply lunch, a cake, and decorations. Let me know by 12 October whether you will be able to attend.\n\nSincerely,\n\nLaura Correa, Sales Manager\nBrighter Sails Ltd.",
+      "rel_page": 2,
+      "related_question_ids": [
+        151,
+        152
+      ]
+    },
+    {
+      "paragraph": "Questions 153-154 refer to the following article.\n\n# Refurbished Theater Gives Town a Boost\n\nBEACHVILLE (February 24)—Beachville residents and tourists have a good reason to celebrate. The 40-year-old Crown Coastal Theater is scheduled to reopen in June. Many were saddened when the former theater owners decided to close the venue over a year ago, citing the cost of needed renovations. Fortunately, the theater has new owners who have spent the last year updating the interior and the projection system.\n\nChristine Lafferty said that she and her childhood friend Morgan Flanagan spent plenty of time at the theater while growing up. “Going to the movies is the thing to do on a rainy day in a seaside town. We were sorry to see it close.” The friends, who also own the popular Blue Bay Bistro, decided to buy the theater and make the necessary repairs to keep it a thriving business. For more information about the theater and its upcoming events, visit www.crowncoastaltheater.com.",
+      "rel_page": 3,
+      "related_question_ids": [
+        153,
+        154
+      ]
+    },
+    {
+      "paragraph": "Questions 155-157 refer to the following e-mail.\n\n*E-mail*\n\nTo: Randi Longfellow <rlongfellow@sapphiremail.com.au>\nFrom: Deon Welman <deonwelman@skyviewscopes.com.au>\nDate: 27 March\nSubject: Makatasi model METX-33948\n\nDear Ms. Longfellow,\n\nThank you for ordering the Makatasi ETX-Triple Refracting Telescope, model METX-33948. Unfortunately, the item you requested is on back order. — [1] —. If you would prefer not to wait, we have a similar telescope made by another manufacturer, Belter Telescopes. Like the Makatasi model you ordered, the Belter BTR-1483 has a 120 mm aperture and a retractable lens hood. — [2] —. In addition, all Belter telescopes include a padded carrying case. The Belter BTR-1483 costs $200 less than the Makatasi METX-33948.\n\nIf you wish to revise your order, simply reply to this e-mail within 48 hours or go to our Web site to chat with a representative at http://www.skyviewscopes.com.au. We will then change your order, refund $200 to your credit card, and ship your new telescope overnight at no extra charge. — [3] —. Otherwise, we will notify you when the Makatasi model METX-33948 is back in stock and provide delivery information at that point. — [4] —.\n\nBest regards,\n\nDeon Welman\nSales Representative, Skyview Scopes",
+      "rel_page": 4,
+      "related_question_ids": [
+        155,
+        156,
+        157
+      ]
+    },
+    {
+      "paragraph": "Questions 158-160 refer to the following e-mail.\n\nTo: Sun-Hi Myo <shmyo@sunmail.co.nz>\nFrom: Jan Delpit <jdelpit@hamerkoptech.co.nz>\nDate: 8 March\nSubject: RE: Inquiry about job opening\n\nHello,\n\nThank you for your e-mail. I am currently on holiday and will return to the office on 15 March. I will respond to your message as soon as possible after I return.\n\nIf you require general assistance during my absence or have questions about the open position in our sales department, please contact my assistant Sita Viswan at 04 555 0193 or sviswan@hamerkoptech.co.nz. For questions about specific Hamerkoptech software products, contact the customer service department at customerservice@hamerkoptech.co.nz.\n\nAdditionally, I am happy to announce that our new graphic design software program will be released on 2 April. You can read more about the program at Hamerkoptech’s newly redesigned Web site, www.hamerkoptech.co.nz. There, you may also sign up to receive our weekly newsletter by following the instructions on the home page.\n\nSincerely,\n\nJan Delpit",
+      "rel_page": 5,
+      "related_question_ids": [
+        158,
+        159,
+        160
+      ]
+    },
+    {
+      "paragraph": "Questions 161-163 refer to the following article.\n\n# Vimalo Brands Enters a New Era\n\nBy Yvette Maurer\n\nVANCOUVER (2 August)—Vimalo Brands, the large consumer goods company that markets popular nutritional-support and personal-care products, including Powerburst breakfast drinks and Honesoft soaps and lotions, will soon offer something new for its customers: frozen foods. “Our new Nutridinna line is not just about convenience,” CEO Danitza Martens said during a press conference earlier today. “Frozen foods are not a new concept, but our method of flash-freezing fresh produce and meats ensures that our products retain their texture and flavour as well as their healthy vitamins and minerals. Now our customers can enjoy the convenience of frozen food without sacrificing quality.”\n\nVimalo Brands has partnered with Vancouver-area farms to obtain produce and meat for the Nutridinna line. “By keeping our operations local, we avoid shipping delays and can flash-freeze freshly harvested vegetables at their peak of ripeness,” Martens said. “Our customers benefit further, since our products can be kept in the freezer for up to six months.” Nutridinna foods will be available in supermarkets beginning in November. Frozen fish and other seafood will be added early next year.",
+      "rel_page": 6,
+      "related_question_ids": [
+        161,
+        162,
+        163
+      ]
+    },
+    {
+      "paragraph": "Questions 164-167 refer to the following advertisement.\n\nAre you ready to work hard as part of a team of like-minded individuals? Are you willing to put your education, your experience, and your imagination to great use? If so, then we have the job for you. Karning Creative Designs is expanding, and with our success comes your opportunity.\n\nKarning Creative Designs began ten years ago as a two-person operation set up in the home of our current CEO and founder Shirin Navani. Now located in a beautiful loft in downtown Hollinson, our firm currently employs 25 full-time staff members. At Karning, we design paper-based brochures, catalogs, ads, and posters for our clients. We are currently seeking qualified designers and artists who will shine in a fast-paced, collaborative environment.\n\nThe ideal candidate\n- Holds a degree in design, advertising, or graphic art—although several years of direct experience may substitute for a degree\n- Demonstrates a strong ability to work closely with colleagues\n- Maintains a critical eye for detail and precision\n- Consistently meets deadlines and can flourish under pressure\n\nGraphic design or related experience is a plus but not strictly necessary.\n\nIf you are ready to join our team, we want to meet you! Contact Salvador Tomassin at 608-555-0144 for further details. All applications must be received by March 31.",
+      "rel_page": 7,
+      "related_question_ids": [
+        164,
+        165,
+        166,
+        167
+      ]
+    },
+    {
+      "paragraph": "Questions 168-171 refer to the following article.\n\nNEW HAVEN (June 1)—Marco’s Italian Restaurant on Frontage Road will be reopening in late June. It closed three months ago after a water leak caused extensive damage to the kitchen. A significant amount of work needed to be done in the kitchen and dining areas. — [1] —. The restaurant will accommodate larger parties when it reopens.\n\nDuring the past three months, many of the restaurant’s employees were able to work at Marco’s Italian Market, which is located on the opposite side of the street. — [2] —. “The leak happened right before the market’s busy season started,” said Tom Marco, who owns both businesses. “We needed to add staff there temporarily, and I was happy to keep my restaurant crew employed.” Most of those employees have now returned to work in the restaurant. — [3] —.\n\nMr. Marco has planned a grand reopening for June 25. Guests will enjoy live music and a new tasting menu. — [4] —. Reservations are required for the day of the celebration and can be made by calling 203-555-0124. “We are excited to be able to prepare our traditional dishes and welcome the community back again,” stated Mr. Marco.",
+      "rel_page": 8,
+      "related_question_ids": [
+        168,
+        169,
+        170,
+        171
+      ]
+    },
+    {
+      "paragraph": "Questions 172-175 refer to the following online chat discussion.\n\nMarlys Barry (10:17 A.M.)\nThis is Ms. Barry from the data analysis department. I have included my colleague, Ms. Choi. We’re contacting you about your data request for the e-mail addresses of all account holders, sorted by age.\n\nAlexander Kubelski (10:17 A.M.)\nYes, how soon can you complete the request?\n\nMarlys Barry (10:18 A.M.)\nI have a question for you first. Do you really need the e-mail addresses of all account holders? That would be a huge file. Or do you need the e-mail addresses of account holders only within a certain age-group?\n\nAlexander Kubelski (10:19 A.M.)\nI see what you mean. I want to e-mail account holders aged 55 to 65 to invite them to meet with a retirement planning expert. Do I have to submit a new project request form?\n\nBora Choi (10:21 A.M.)\nThat’s not necessary, Mr. Kubelski. We can update your current request form for you. You do not want to lose your place in the queue.\n\nAlexander Kubelski (10:21 A.M.)\nGreat, thank you! Is it possible for you to get me that list right away?\n\nMarlys Barry (10:22 A.M.)\nThere are several projects ahead of yours.\n\nAlexander Kubelski (10:23 A.M.)\nI was hoping to send out the e-mail invitations tomorrow.\n\nMarlys Barry (10:24 A.M.)\nWe will get to it as soon as we can.",
+      "rel_page": 9,
+      "related_question_ids": [
+        172,
+        173,
+        174,
+        175
+      ]
+    }
+  ],
+  "answers": []
+}

@@ -13,28 +13,17 @@ from app.agents.ets_readning_extractor.state import (
     BATCH_OVERLAP,
     BATCH_SIZE,
     EXTRACT_MODEL,
-    GEMINI_RPM_LIMIT,
+    EXTRACT_RPM_LIMIT,
     MAX_CONCURRENT_BATCHES,
     Batch,
     BatchResult,
     ExtractorState,
 )
-from app.agents.ets_readning_extractor.utils import page_image_path
-from app.infras.ai.gemini_client import get_gemini_client
+from app.agents.ets_readning_extractor.utils import RateLimiter, page_image_path
+from app.infras.ai.openai_client import get_openai_client
 from app.shared.agents.base_node import BaseNode
 
 logger = logging.getLogger(__name__)
-
-
-class RateLimiter:
-    """Cap acquisitions to `max_per_minute` within any rolling 60s window."""
-
-    def __init__(self, max_per_minute: int) -> None:
-        self._semaphore = asyncio.Semaphore(max_per_minute)
-
-    async def acquire(self) -> None:
-        await self._semaphore.acquire()
-        asyncio.get_running_loop().call_later(60, self._semaphore.release)
 
 
 class ExtractNode(BaseNode[ExtractorState]):
@@ -47,9 +36,9 @@ class ExtractNode(BaseNode[ExtractorState]):
         batch_size: int = BATCH_SIZE,
         overlap: int = BATCH_OVERLAP,
         extract_instructions: str = EXTRACT_BATCH_INSTRUCTIONS,
-        extraction_agent_factory: Callable[[], Agent] | None = None,
+        extraction_agent_factory: Callable[[Batch], Agent] | None = None,
         max_concurrent_batches: int = MAX_CONCURRENT_BATCHES,
-        rpm_limit: int = GEMINI_RPM_LIMIT,
+        rpm_limit: int | None = EXTRACT_RPM_LIMIT,
     ) -> None:
         self._model_name = model_name
         self._batch_size = batch_size
@@ -62,10 +51,10 @@ class ExtractNode(BaseNode[ExtractorState]):
         self._rate_limiter = RateLimiter(rpm_limit)
         self._completed_batches = 0
 
-    def _default_extraction_agent_factory(self) -> Agent:
+    def _default_extraction_agent_factory(self, batch: Batch) -> Agent:
         model = OpenAIChatModel(
             self._model_name,
-            provider=OpenAIProvider(openai_client=get_gemini_client()),
+            provider=OpenAIProvider(openai_client=get_openai_client()),
         )
         return Agent(
             model=model,
@@ -106,7 +95,7 @@ class ExtractNode(BaseNode[ExtractorState]):
                 for page_num in range(batch["abs_start_page"], batch["abs_end_page"] + 1)
             ]
             await self._rate_limiter.acquire()
-            result = await self._extraction_agent_factory().run(contents)
+            result = await self._extraction_agent_factory(batch).run(contents)
             self._completed_batches += 1
             logger.info(
                 "Extracted batch %d (pages %d-%d) — %d/%d batches done",

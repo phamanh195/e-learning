@@ -47,16 +47,16 @@ class BatchExtraction(BaseModel):
 # --- Aggregate node output (absolute pages, joined) ---
 
 
+class AggregatedPartMeta(BaseModel):
+    part_id: int
+    page: int
+
+
 class AggregatedExamMeta(BaseModel):
     exam_id: str
     name: str
     page: int
-
-
-class AggregatedPartMeta(BaseModel):
-    part_id: int
-    page: int
-    exam_id: str
+    parts: list[AggregatedPartMeta] = Field(default_factory=list)
 
 
 class BookMetadata(BaseModel):
@@ -65,7 +65,7 @@ class BookMetadata(BaseModel):
     source_pdf: str
     total_pages: int
     exams: list[AggregatedExamMeta]
-    parts: list[AggregatedPartMeta]
+    answers: dict[str, dict[str, str]] = Field(default_factory=dict)
 
 
 class AggregatedQuestion(BaseModel):
@@ -83,6 +83,7 @@ class AggregatedParagraph(BaseModel):
     paragraph: str
     related_question_ids: list[int]
     part_id: int
+    page: int
 
 
 class AggregatedExam(BaseModel):

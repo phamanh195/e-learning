@@ -15,16 +15,19 @@ RESOURCES_DIR = Path(__file__).resolve().parents[3] / "resources"
 def extract_reading(
     book_link: str = typer.Argument(..., help="Local path or URL to the ETS reading PDF"),
     book_name: str = typer.Argument(..., help="Book name, e.g. 'ETS 2026'"),
+    rpm_limit: int | None = typer.Option(
+        None, "--rpm-limit", help="Cap extraction requests per minute (default: no limit)"
+    ),
 ) -> None:
     """Run the ETS reading extractor agent and write output to resources/<book_slug>/."""
-    asyncio.run(_extract_reading(book_link, book_name))
+    asyncio.run(_extract_reading(book_link, book_name, rpm_limit))
 
 
-async def _extract_reading(book_link: str, book_name: str) -> None:
+async def _extract_reading(book_link: str, book_name: str, rpm_limit: int | None) -> None:
     pdf_path = await _resolve_pdf(book_link)
 
     typer.echo(f"Extracting '{book_name}' from {pdf_path} ...")
-    state = await run_extractor(pdf_path, book_name, RESOURCES_DIR)
+    state = await run_extractor(pdf_path, book_name, RESOURCES_DIR, rpm_limit=rpm_limit)
 
     output_dir = state["output_dir"]
     exams = state["exams"]

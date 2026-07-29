@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "exams": [
+      {
+        "name": "Test 1",
+        "exam_id": "test_1",
+        "rel_start_page": 2
+      }
+    ],
+    "parts": []
+  },
+  "questions": [
+    {
+      "question_id": 196,
+      "question": "What is the purpose of the e-mail?",
+      "options": {
+        "A": "To share a list of job candidates",
+        "B": "To ask for opinions from managers",
+        "C": "To summarize a managers’ meeting",
+        "D": "To nominate a manager for an award"
+      },
+      "rel_page": 1
+    },
+    {
+      "question_id": 197,
+      "question": "According to the e-mail, who identified a technical problem?",
+      "options": {
+        "A": "Mr. Salehi",
+        "B": "Ms. Almahdi",
+        "C": "Mr. Rhodes",
+        "D": "Ms. Black"
+      },
+      "rel_page": 1
+    },
+    {
+      "question_id": 198,
+      "question": "What can be concluded about Mr. Riggs?",
+      "options": {
+        "A": "His previous vehicle was an Excelera truck.",
+        "B": "He is a neighbor of Ms. Boyd’s.",
+        "C": "He has purchased a vehicle from Wilson Autos in the past.",
+        "D": "He negotiated with Ms. Black for a lower price."
+      },
+      "rel_page": 1
+    },
+    {
+      "question_id": 199,
+      "question": "What is indicated in the notice about Ms. Boyd?",
+      "options": {
+        "A": "She eats regularly at Alonzo’s Restaurant.",
+        "B": "She manages social media sites for Wilson Autos.",
+        "C": "She is responsible for an increase in customer feedback.",
+        "D": "She recently completed a sales training course."
+      },
+      "rel_page": 1
+    },
+    {
+      "question_id": 200,
+      "question": "What is most likely true about Ms. Boyd?",
+      "options": {
+        "A": "She received votes from at least three managers.",
+        "B": "She was the top salesperson in August.",
+        "C": "She has years of experience in the auto industry.",
+        "D": "She was hired by Wilson Autos in April."
+      },
+      "rel_page": 1
+    }
+  ],
+  "paragraphs": [
+    {
+      "paragraph": "Questions 196-200\n\nTo: Managers\nFrom: Charlotte Black\nDate: August 16\nSubject: Employee of the month\n\nDear Managers,\n\nIt is time to vote for the Wilson Autos Employee of the Month for September. Here are the nominees.\n\n**Erica Boyd** has been with us for only a few months but has already shown great promise and is eager to learn new things.\n\n**Lauren Almahdi** is very proactive. If something needs to be done, she will point it out to a manager and volunteer to take care of it herself.\n\n**Nick Salehi** found a glitch in our computer system and stopped us from incorrectly ordering unnecessary inventory (thus saving us money).\n\n**Max Rhodes** has been especially helpful with training new hires. He is calm and patient and explains our procedures well.\n\nPlease respond to this e-mail by Friday with your vote. The winner must receive at least three votes. The winner will be posted at our front desk and on our Web site next Monday.\n\nThanks,\n\nCharlotte Black\nGeneral Manager, Wilson Autos",
+      "rel_page": 1,
+      "related_question_ids": [
+        196,
+        197,
+        198,
+        199,
+        200
+      ]
+    },
+    {
+      "paragraph": "https://www.westchestereviews.com\n\n**Wilson Autos (Westchester)**\n\n★★★★★\n\nMy wife and I just bought a new Excelera truck at the Wilson Autos Westchester location with the help of Erica Boyd. Even though she was new, she was very knowledgeable about all the trucks on the lot that we wanted to test drive. The few questions she was unable to answer were quickly addressed by her mentor, Max.\nWe were very pleased with the customer service and even more delighted when the general manager agreed to sell us the Excelera for the same price that a competing dealership was advertising. I highly recommend Wilson Autos if you are in the market for a new vehicle!\n\n—Henry Riggs, August 22",
+      "rel_page": 1,
+      "related_question_ids": [
+        198
+      ]
+    },
+    {
+      "paragraph": "The employee of the month for September is **ERICA BOYD**!\n\nIn her three months at Wilson Autos, Erica has picked up new skills quickly and is always trying to learn more. She has become very knowledgeable about our inventory and is able to share her knowledge with customers to complete sales. She has also been instrumental in encouraging satisfied customers to post comments on our social media pages. We received more great reviews in the past month than we did in the four previous months combined!\n\nErica has received a $50 gift card to Alonzo’s Restaurant as a thank-you for her excellent work. Congratulations, Erica!",
+      "rel_page": 2,
+      "related_question_ids": [
+        199,
+        200
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "exam_id": "test_1",
+      "answers": {
+        "101": "B",
+        "102": "A",
+        "103": "A",
+        "104": "B",
+        "105": "B",
+        "106": "C",
+        "107": "C",
+        "108": "D",
+        "109": "A",
+        "110": "A",
+        "111": "C",
+        "112": "C",
+        "113": "A",
+        "114": "C",
+        "115": "C",
+        "116": "D",
+        "117": "A",
+        "118": "D",
+        "119": "C",
+        "120": "B",
+        "121": "D",
+        "122": "C",
+        "123": "B",
+        "124": "C",
+        "125": "A",
+        "126": "A",
+        "127": "D",
+        "128": "D",
+        "129": "D",
+        "130": "B",
+        "131": "D",
+        "132": "C",
+        "133": "A",
+        "134": "B",
+        "135": "D",
+        "136": "C",
+        "137": "B",
+        "138": "A",
+        "139": "A",
+        "140": "C",
+        "141": "B",
+        "142": "D",
+        "143": "C",
+        "144": "C",
+        "145": "B",
+        "146": "A",
+        "147": "C",
+        "148": "D",
+        "149": "B",
+        "150": "C",
+        "151": "D",
+        "152": "C",
+        "153": "B",
+        "154": "C",
+        "155": "D",
+        "156": "C",
+        "157": "B",
+        "158": "D",
+        "159": "B",
+        "160": "C",
+        "161": "C",
+        "162": "D",
+        "163": "B",
+        "164": "B",
+        "165": "B",
+        "166": "A",
+        "167": "B",
+        "168": "C",
+        "169": "B",
+        "170": "B",
+        "171": "A",
+        "172": "D",
+        "173": "A",
+        "174": "B",
+        "175": "C",
+        "176": "A",
+        "177": "D",
+        "178": "C",
+        "179": "D",
+        "180": "C",
+        "181": "D",
+        "182": "D",
+        "183": "A",
+        "184": "C",
+        "185": "B",
+        "186": "A",
+        "187": "B",
+        "188": "B",
+        "189": "A",
+        "190": "D",
+        "191": "D",
+        "192": "B",
+        "193": "B",
+        "194": "A",
+        "195": "A",
+        "196": "B",
+        "197": "A",
+        "198": "D",
+        "199": "C",
+        "200": "A"
+      }
+    }
+  ]
+}

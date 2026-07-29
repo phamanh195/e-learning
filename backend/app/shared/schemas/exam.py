@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 
 class ParagraphPublic(BaseModel):
-    """Shared reading passage — questions reference it via `paragraph_id` (scoped to `part`)."""
+    """Shared reading passage — questions reference it via `paragraph_id` (scoped to the exam)."""
 
     paragraph_id: int
     part: int

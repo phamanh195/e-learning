@@ -3,11 +3,11 @@ from typing import TypedDict
 
 from app.agents.ets_readning_extractor.schemas import AggregatedExam, BatchExtraction, BookMetadata
 
-BATCH_SIZE = 32
-BATCH_OVERLAP = 2
-EXTRACT_MODEL = "gemini-2.5-flash"
+BATCH_SIZE = 10
+BATCH_OVERLAP = 1
+EXTRACT_MODEL = "gpt-5.4-mini"
 MAX_CONCURRENT_BATCHES = 10
-GEMINI_RPM_LIMIT = 5
+EXTRACT_RPM_LIMIT = None
 
 
 class Batch(TypedDict):

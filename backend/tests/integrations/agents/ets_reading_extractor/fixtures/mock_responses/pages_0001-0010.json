@@ -1,0 +1,556 @@
+{
+  "metadata": {
+    "exams": [
+      {
+        "name": "Test 1",
+        "exam_id": "test_1",
+        "rel_start_page": 1
+      }
+    ],
+    "parts": [
+      {
+        "part_id": 5,
+        "rel_start_page": 2
+      },
+      {
+        "part_id": 6,
+        "rel_start_page": 5
+      },
+      {
+        "part_id": 7,
+        "rel_start_page": 7
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_id": 101,
+      "question": "The lecture will take place at 6:00 P.M., ------ which attendees may ask questions.",
+      "options": {
+        "A": "across",
+        "B": "after",
+        "C": "inside",
+        "D": "among"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 102,
+      "question": "The ------ antique shop in Pepper Valley will close down next month.",
+      "options": {
+        "A": "last",
+        "B": "lasts",
+        "C": "lasted",
+        "D": "lasting"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 103,
+      "question": "Merryville residents will receive an online status ------ about the ongoing bridge construction project.",
+      "options": {
+        "A": "update",
+        "B": "change",
+        "C": "payment",
+        "D": "request"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 104,
+      "question": "As a result of ------ many years leading media organizations, Ms. Ayo was selected for the Dowel Journalism Prize.",
+      "options": {
+        "A": "she",
+        "B": "her",
+        "C": "hers",
+        "D": "herself"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 105,
+      "question": "To stop the ------ of computer viruses, do not open suspicious e-mails.",
+      "options": {
+        "A": "break",
+        "B": "spread",
+        "C": "balance",
+        "D": "surface"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 106,
+      "question": "The hiring manager ------ considered each applicant's résumé and qualifications.",
+      "options": {
+        "A": "caring",
+        "B": "careful",
+        "C": "carefully",
+        "D": "carefulness"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 107,
+      "question": "In October, Mr. Sakamoto will leave for New Zealand ------ will oversee the opening of the new Auckland branch.",
+      "options": {
+        "A": "because",
+        "B": "in addition",
+        "C": "and",
+        "D": "prior to"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 108,
+      "question": "Tarateer Pharmaceuticals is varying its product ------ to include over-the-counter medications.",
+      "options": {
+        "A": "to line",
+        "B": "lining",
+        "C": "lined",
+        "D": "line"
+      },
+      "rel_page": 2
+    },
+    {
+      "question_id": 109,
+      "question": "Dynart, Inc., continuously ------ new ways to reduce its use of plastics.",
+      "options": {
+        "A": "seeks",
+        "B": "seeker",
+        "C": "to seek",
+        "D": "seeking"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 110,
+      "question": "The cash registers at Pirkle Books automatically ------ the remaining inventory of books available.",
+      "options": {
+        "A": "calculate",
+        "B": "calculator",
+        "C": "calculating",
+        "D": "calculation"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 111,
+      "question": "The product team is designing mapping software that can ------ locate underground minerals.",
+      "options": {
+        "A": "infinitely",
+        "B": "sincerely",
+        "C": "precisely",
+        "D": "greatly"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 112,
+      "question": "According to CEO Mayu Yamada, it would not be ------ responsible to expand the warehouse at this time.",
+      "options": {
+        "A": "finance",
+        "B": "financials",
+        "C": "financially",
+        "D": "financing"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 113,
+      "question": "Analysts cannot say with any ------ what the regional demand for electric trucks will be.",
+      "options": {
+        "A": "certainty",
+        "B": "justice",
+        "C": "excellence",
+        "D": "denial"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 114,
+      "question": "As part of its marketing campaign, Elegancia Dishware is ------ soliciting feedback from customers.",
+      "options": {
+        "A": "lightly",
+        "B": "loyally",
+        "C": "actively",
+        "D": "cleanly"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 115,
+      "question": "Rain gardens are intended to ------ water to prevent flooding of local roads.",
+      "options": {
+        "A": "engage",
+        "B": "undergo",
+        "C": "absorb",
+        "D": "overwhelm"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 116,
+      "question": "Theta Industries’ training program aims to increase the ------ of its manufacturing systems.",
+      "options": {
+        "A": "producer",
+        "B": "produced",
+        "C": "productive",
+        "D": "productivity"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 117,
+      "question": "The board of directors has voted to award Mr. Mitrakos a bonus for his role ------ obtaining the international contract.",
+      "options": {
+        "A": "in",
+        "B": "at",
+        "C": "except",
+        "D": "apart"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 118,
+      "question": "The finance director gave his approval ------ the project can move forward.",
+      "options": {
+        "A": "along",
+        "B": "furthermore",
+        "C": "cautiously",
+        "D": "so that"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 119,
+      "question": "The newspaper article describes ways job seekers can ------ for having little workplace experience.",
+      "options": {
+        "A": "reply",
+        "B": "capture",
+        "C": "compensate",
+        "D": "accumulate"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 120,
+      "question": "Mr. Ellis and Ms. Barnes were both highly qualified, but ------ got the job.",
+      "options": {
+        "A": "myself",
+        "B": "neither",
+        "C": "anybody",
+        "D": "whoever"
+      },
+      "rel_page": 3
+    },
+    {
+      "question_id": 121,
+      "question": "Ennis Photography purchased all new lighting equipment ------ the high cost.",
+      "options": {
+        "A": "even though",
+        "B": "however",
+        "C": "until",
+        "D": "despite"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 122,
+      "question": "Marburton residents who wish to ------ a home should contact the award-winning team at Kwan Real Estate.",
+      "options": {
+        "A": "seller",
+        "B": "sold",
+        "C": "sell",
+        "D": "selling"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 123,
+      "question": "Maswa Bistro began a ------ agreement with local farmers to purchase a set amount of produce each week.",
+      "options": {
+        "A": "disruptive",
+        "B": "cooperative",
+        "C": "grateful",
+        "D": "concerned"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 124,
+      "question": "The City of Doyle’s new downtown parking ------ have been met with opposition by residents and visitors.",
+      "options": {
+        "A": "restricts",
+        "B": "restricted",
+        "C": "restrictions",
+        "D": "restricting"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 125,
+      "question": "The plumbing position requires extensive training, even for those who studied ------ in technical school.",
+      "options": {
+        "A": "diligently",
+        "B": "scientifically",
+        "C": "objectively",
+        "D": "decidedly"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 126,
+      "question": "With its fixed price ------, Omega Cellular guarantees no phone bill increases for three years.",
+      "options": {
+        "A": "assurance",
+        "B": "assuredly",
+        "C": "assuring",
+        "D": "assures"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 127,
+      "question": "As chief analytics officer, Mr. Ko has worked at Lochston Ltd. with great ------ for more than twenty years.",
+      "options": {
+        "A": "deduction",
+        "B": "duplication",
+        "C": "declaration",
+        "D": "dedication"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 128,
+      "question": "Milltown Hospital’s cafeteria serves lunch seven days a week ------ only on weekdays.",
+      "options": {
+        "A": "up to",
+        "B": "as though",
+        "C": "each time",
+        "D": "rather than"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 129,
+      "question": "The store’s entire inventory of lumber comes from a nearby ------ supplier.",
+      "options": {
+        "A": "financial",
+        "B": "promotional",
+        "C": "chemical",
+        "D": "commercial"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 130,
+      "question": "For a $95 ------ fee, our mechanics will determine what repairs are needed.",
+      "options": {
+        "A": "diagnosed",
+        "B": "diagnostic",
+        "C": "diagnosable",
+        "D": "diagnose"
+      },
+      "rel_page": 4
+    },
+    {
+      "question_id": 131,
+      "question": "(A) Staff members have written articles for the local newspaper.\n(B) Installing lights can enhance the effect of a well-designed garden.\n(C) Local competitors cannot beat the prices we charge.\n(D) Riessler Landscaping's goal is to make your vision a reality.",
+      "options": {},
+      "rel_page": 5
+    },
+    {
+      "question_id": 132,
+      "question": "(A) years\n(B) space\n(C) beauty\n(D) moisture",
+      "options": {},
+      "rel_page": 5
+    },
+    {
+      "question_id": 133,
+      "question": "(A) also\n(B) rarely\n(C) somehow\n(D) nevertheless",
+      "options": {},
+      "rel_page": 5
+    },
+    {
+      "question_id": 134,
+      "question": "(A) its\n(B) our\n(C) others\n(D) their",
+      "options": {},
+      "rel_page": 5
+    },
+    {
+      "question_id": 135,
+      "question": "(A) We especially value our long-term customers.\n(B) Please join our holiday celebration.\n(C) Our annual report will be released soon.\n(D) You have been a valuable member of our team.",
+      "options": {},
+      "rel_page": 6
+    },
+    {
+      "question_id": 136,
+      "question": "(A) will show\n(B) must show\n(C) have shown\n(D) are showing",
+      "options": {},
+      "rel_page": 6
+    },
+    {
+      "question_id": 137,
+      "question": "(A) then\n(B) soon\n(C) instead\n(D) likewise",
+      "options": {},
+      "rel_page": 6
+    },
+    {
+      "question_id": 138,
+      "question": "(A) milestone\n(B) consensus\n(C) destination\n(D) understanding",
+      "options": {},
+      "rel_page": 6
+    },
+    {
+      "question_id": 139,
+      "question": "(A) finalizing\n(B) finalize\n(C) finalized\n(D) finalizes",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 140,
+      "question": "(A) organizations\n(B) schedules\n(C) colors\n(D) times",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 141,
+      "question": "(A) I have already begun drawing up plans for your kitchen.\n(B) We are not planning to begin work for another two weeks.\n(C) Your living room is particularly spacious and airy.\n(D) We have not yet received your current payment.",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 142,
+      "question": "(A) them\n(B) ours\n(C) his\n(D) me",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 143,
+      "question": "(A) satisfied\n(B) satisfaction\n(C) satisfactory\n(D) satisfactorily",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 144,
+      "question": "(A) photo\n(B) lecture\n(C) summary\n(D) schedule",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 145,
+      "question": "(A) To repeat\n(B) For instance\n(C) Otherwise\n(D) Consequently",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 146,
+      "question": "(A) We hope you will use this resource to manage your health-care needs.\n(B) The staff will close the office early on Friday afternoons.\n(C) Please be sure to come to our office fifteen minutes in advance.\n(D) We apologize for any confusion about your appointment time.",
+      "options": {},
+      "rel_page": 7
+    },
+    {
+      "question_id": 147,
+      "question": "What is the purpose of the notice?",
+      "options": {
+        "A": "To invite residents to a meeting on May 3",
+        "B": "To request feedback about parking facilities",
+        "C": "To inform residents of an upcoming project",
+        "D": "To announce an increase in parking fees"
+      },
+      "rel_page": 8
+    },
+    {
+      "question_id": 148,
+      "question": "What is suggested about High View Apartments?",
+      "options": {
+        "A": "It charges residents a monthly maintenance fee.",
+        "B": "It recently hired a new property manager.",
+        "C": "It has the parking area repaved every year.",
+        "D": "It assigns tenants specific parking spots."
+      },
+      "rel_page": 8
+    },
+    {
+      "question_id": 149,
+      "question": "What most likely is Ms. Seang’s job?",
+      "options": {
+        "A": "Glassmaker",
+        "B": "Art instructor",
+        "C": "Beach lifeguard",
+        "D": "Program administrator"
+      },
+      "rel_page": 9
+    },
+    {
+      "question_id": 150,
+      "question": "At 11:23 A.M., what does Ms. Seang imply when she writes, “I have plenty to go around”?",
+      "options": {
+        "A": "She intends to create an extra-large mosaic.",
+        "B": "She has been collecting sea glass for many years.",
+        "C": "She can share her sea glass with all the workshop participants.",
+        "D": "She does not think she will use much of her sea glass."
+      },
+      "rel_page": 9
+    }
+  ],
+  "paragraphs": [
+    {
+      "paragraph": "Questions 131-134\n\nLook to Riessler Landscaping for your Garden Needs\n\nRiessler Landscaping has everything you need to create your dream garden. We will listen to your ideas and offer suggestions that match your gardening desires. ______. The nursery here at Riessler Landscaping includes plants of many varieties and sizes that burst with eye-catching colors year-round. You are guaranteed to find something that will add ______ to your garden. We are ______ equipped to construct small ponds or other water features. And as our name suggests, we can take on more ambitious landscaping projects—whatever you need! With more than 40 years in the landscape-design business, ______ expertise is unmatched.",
+      "rel_page": 5,
+      "related_question_ids": [
+        131,
+        132,
+        133,
+        134
+      ]
+    },
+    {
+      "paragraph": "Questions 135-138\n\n10 January\n\nCindy Mulligan\n88 Manchester Road\nHARROGATE\nHG82 2MJ\n\nDear Ms. Mulligan,\n\nWe are delighted to celebrate your 30th anniversary with Brandrix Distribution Centre. ______. Your dedication, loyalty, and hard work have contributed greatly to our success over the years. We appreciate your commitment to excellence. Over the years, you ______ great initiative, creativity, and leadership.\n\nYou will ______ be receiving a commemorative plaque by post. We hope this token of our gratitude reminds you how much you mean to us.\n\nCongratulations on reaching this ______. Thank you for being part of our Brandrix family.\n\nSincerely,\n\nLance Powar, Vice President of Human Resources\nBrandrix Distribution Centre",
+      "rel_page": 6,
+      "related_question_ids": [
+        135,
+        136,
+        137,
+        138
+      ]
+    },
+    {
+      "paragraph": "Questions 139-142\n\nTo: Kay Berman <kberman@xmail.com>\nFrom: Ali Chaleby <achaleby@ralenciadesign.com>\nDate: August 21\nSubject: Plans for living room\nAttachment: Samples\n\nDear Ms. Berman,\n\nMy design team is in the process of ______ the plans for your living room. Based on our last conversation, I have chosen different paints for the walls and borders. Please review the attached file and decide whether you like those new ______. If not, it is not too late to make a change. ______. Your review will help us refine the design before we start.\n\nPlease let ______ know if you have any questions. I look forward to hearing from you.\n\nKind regards,\n\nAli Chaleby, Ralencia Design",
+      "rel_page": 7,
+      "related_question_ids": [
+        139,
+        140,
+        141,
+        142
+      ]
+    },
+    {
+      "paragraph": "Questions 143-146\n\nTo: Marsha Zalen <mzalen@mansfield.com>\nFrom: Kaymar PCP <info@kaymarpcp.com>\nDate: September 8\nSubject: Your recent office visit\n\nDear Ms. Zalen,\n\nThank you for your recent visit to Kaymar Primary Care Practice. We hope you found our services ______, and we welcome suggestions for improvement.\n\nWe have posted a ______ of your consultation on our portal. Please take a moment to go through it and let us know if you have any questions.\n\nAs a reminder, you can log in to the portal for various activities. ______, you can make appointments and payments, view your medical history, review lab results, and request medication refills. ______. Rest assured that your personal information is safe and secure.\n\nWe thank you for your business and look forward to serving you again.\n\nKaymar Primary Care Practice",
+      "rel_page": 7,
+      "related_question_ids": [
+        143,
+        144,
+        145,
+        146
+      ]
+    },
+    {
+      "paragraph": "Questions 147-148\n\nDear High View Apartments Resident,\n\nRiverside Paving Company is coming to High View Apartments on May 3 and 4 to resurface the parking area. All vehicles must be removed by 8 A.M. on May 3 for the work to commence. Residents may use the parking area again starting on May 5 at 8 A.M. We realize that trying to find another place to park is inconvenient, but it is necessary for the job to be completed in the two days scheduled. Note that all parking spaces will be widened, and some spaces could be moved during the work. You will receive an e-mail if your parking space is moved more than 20 meters from your previous one.\n\nThank you for your cooperation,\nJudith Alvarez, Property Manager",
+      "rel_page": 8,
+      "related_question_ids": [
+        147,
+        148
+      ]
+    },
+    {
+      "paragraph": "Questions 149-150\n\nCarol Barger (10:45 A.M.)\nHello, Ms. Seang.\n\nLeakhena Seang (10:55 A.M.)\nGood morning!\n\nCarol Barger (11:15 A.M.)\nWe have fifteen participants enrolled in your mosaic workshop tomorrow. That is five more than last summer. Your workshops get more popular every year! Do you have enough materials on hand for that many participants?\n\nLeakhena Seang (11:23 A.M.)\nI have plenty to go around. We'll be creating mosaic designs using bits of sea glass I collected on my vacation last summer. They are pieces of brown, green, and blue bottles that have washed up on the beach. The sand has smoothed all the sharp edges, so they're perfectly safe for everyone to use.\n\nCarol Barger (11:30 A.M.)\nSounds good. See you tomorrow at breakfast.",
+      "rel_page": 9,
+      "related_question_ids": [
+        149,
+        150
+      ]
+    }
+  ],
+  "answers": []
+}
