@@ -24,6 +24,7 @@ class AggregateNode(BaseNode[ExtractorState]):
         batch_results = state["batch_results"]
 
         exams_sorted, answers = self._resolve_metadata(batch_results)
+        answers = self._merge_seed_answers(state.get("seed_answers"), answers)
         exams = self._group_content(batch_results, exams_sorted, answers)
         exams_sorted, exams, answers = self._merge_empty_exams(exams_sorted, exams, answers)
 
@@ -84,6 +85,21 @@ class AggregateNode(BaseNode[ExtractorState]):
             exam.parts = self._dedupe_parts(parts_by_exam.get(exam.exam_id, []))
 
         return exams_sorted, answers
+
+    @staticmethod
+    def _merge_seed_answers(
+        seed: dict[str, dict[str, str]] | None, answers: dict[str, dict[str, str]]
+    ) -> dict[str, dict[str, str]]:
+        """Fold in answers already known from a prior extraction run (partial-resume mode,
+        where this run's batches don't cover the answer-key pages at all) — this run's
+        freshly-extracted answers win on conflict, since a re-extraction is presumed more
+        accurate than what was seeded."""
+        if not seed:
+            return answers
+        merged = {exam_id: dict(exam_answers) for exam_id, exam_answers in seed.items()}
+        for exam_id, exam_answers in answers.items():
+            merged.setdefault(exam_id, {}).update(exam_answers)
+        return merged
 
     @staticmethod
     def _dedupe_exam(occurrences: list[AggregatedExamMeta], exam_id: str) -> AggregatedExamMeta:

@@ -62,18 +62,24 @@ class ExtractNode(BaseNode[ExtractorState]):
             instructions=self._extract_instructions,
         )
 
-    def _build_batches(self, total_pages: int) -> list[Batch]:
+    def _build_batches_over_range(self, start_page: int, end_page: int) -> list[Batch]:
         batches: list[Batch] = []
-        start = 1
+        start = start_page
         index = 0
-        while start <= total_pages:
-            end = min(start + self._batch_size - 1, total_pages)
+        while start <= end_page:
+            end = min(start + self._batch_size - 1, end_page)
             batches.append({"index": index, "abs_start_page": start, "abs_end_page": end})
-            if end == total_pages:
+            if end == end_page:
                 break
             start = end - self._overlap + 1
             index += 1
         return batches
+
+    def _build_batches(self, total_pages: int) -> list[Batch]:
+        return self._build_batches_over_range(1, total_pages)
+
+    def _factory_for(self, batch: Batch) -> Callable[[Batch], Agent]:
+        return self._extraction_agent_factory
 
     async def _extract_batch(
         self, images_dir: Path, batch: Batch, total_batches: int
@@ -95,7 +101,7 @@ class ExtractNode(BaseNode[ExtractorState]):
                 for page_num in range(batch["abs_start_page"], batch["abs_end_page"] + 1)
             ]
             await self._rate_limiter.acquire()
-            result = await self._extraction_agent_factory(batch).run(contents)
+            result = await self._factory_for(batch)(batch).run(contents)
             self._completed_batches += 1
             logger.info(
                 "Extracted batch %d (pages %d-%d) — %d/%d batches done",

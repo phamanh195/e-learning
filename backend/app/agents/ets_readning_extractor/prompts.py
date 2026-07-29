@@ -36,3 +36,21 @@ to answer letter.
 Do not invent content that is not visibly present on the pages. Leave a field empty/omitted \
 when nothing of that kind appears in this batch.
 """
+
+EXTRACT_ANSWERS_ONLY_INSTRUCTIONS = """\
+You are extracting only the answer key from a batch of consecutive pages near the end of an \
+ETS TOEIC reading practice book. Pages are attached as images, in order, page 1 of this batch \
+first. These pages typically list, per test, the correct answer letter for each question \
+number.
+
+Report only:
+
+answers — for each exam/test whose answer key appears in this batch, one entry with exam_id \
+(a normalized slug based only on the test's number: lowercase, spaces replaced with \
+underscores, leading zeros stripped, e.g. "Test 1" / "TEST 01" -> "test_1") and a mapping of \
+question number (as string) to answer letter, covering every question number listed for that \
+test.
+
+Do not report metadata, questions, or paragraphs — leave those fields empty even if page \
+content resembles them. Do not invent answers that are not visibly present on the pages.
+"""

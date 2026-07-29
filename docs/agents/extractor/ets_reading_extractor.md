@@ -261,6 +261,108 @@ resources/<book_slug>/
     ...
 ```
 
+## Partial Extraction Mode
+
+Besides extracting a whole book in one run, the agent supports extracting only a **page
+range** — e.g. because only that range needs a fix, or because the full book hasn't finished
+extracting yet. There are two variants, each its own `BaseAgent`, since the two cases start
+from different inputs and need different Init/Export behavior even though they share the same
+Extract and Aggregate logic:
+
+```
+New source, new partial run:
+PDF ──► [Init] ──► [Partial Extract] ──► [Aggregate] ──► [Export] ──► resources/<book_slug>/
+        (same as        (selected range +
+         full mode)       answers-only tail)
+
+Resume an existing, incomplete book_slug:
+book_slug ──► [Partial Init] ──► [Partial Extract] ──► [Aggregate] ──► [Partial Export]
+              (load metadata/       (selected range          (seeded with        (merge into
+               exams from disk,      only — no answer          previously          resources/<slug>/,
+               no PDF touched)       re-extraction)             known answers)      override by exam_id)
+```
+
+| Agent | Nodes | Entry point |
+|---|---|---|
+| `ETSReadingPartialExtractionAgent` | `InitNode → PartialExtractNode → AggregateNode → ExportNode` | `agent.run_partial(...)`, CLI `extract-reading-partial` |
+| `ETSReadingResumeExtractionAgent` | `PartialInitNode → PartialExtractNode → AggregateNode → PartialExportNode` | `agent.run_resume(...)`, CLI `resume-extract-reading` |
+
+Both variants add `extract_start_page` / `extract_end_page` to `ExtractorState` — the
+(inclusive, 1-indexed) page range to (re-)extract this run.
+
+### Why two agents instead of one with a mode flag
+
+The two cases genuinely differ at three of the four steps — what Init has available (a fresh
+PDF vs. a slug already on disk), whether Extract needs to also find answers, and what Export
+must do with the result (write fresh vs. merge into existing data) — so branching a single
+pipeline on a mode flag would push `if partial: ...` checks into nodes that are otherwise pure
+and reusable. Instead, only the step that's genuinely new gets a new node; steps whose logic is
+identical (or a strict superset, parameterized) are reused or extended in place:
+
+- **Init** — the new-source case reuses `InitNode` unchanged (still rasterizes every page: the
+  agent doesn't know ahead of time which pages the *next* partial run might need, so raster
+  everything once, as always). The resume case needs fundamentally different behavior — read
+  state back from disk instead of touching the PDF at all — so it's a new node,
+  `PartialInitNode`.
+- **Extract** — both variants only need to change *which pages* get batched (and, in the
+  new-source case, whether an answers-only tail batch is appended), which is a parameterization
+  of the existing batch-building logic, not a different pipeline step. `PartialExtractNode`
+  extends `ExtractNode`, reusing its batching, concurrency, and rate-limiting machinery.
+- **Aggregate** — unchanged for both. The one gap a partial run creates — the resumed run's
+  batches never touch the answer-key pages, so it can't resolve `answer` on its own — is closed
+  by a small, backward-compatible addition: `AggregateNode` merges in `state["seed_answers"]`
+  (populated by `PartialInitNode` from the previously persisted `metadata.json`) before
+  grouping, a no-op when absent.
+- **Export** — the new-source case reuses `ExportNode` unchanged: this run *is* the book's
+  first (partial) extraction result, so there's nothing to merge with. The resume case must
+  merge into what's already on disk instead of overwriting it, so it's a new node,
+  `PartialExportNode`.
+
+### Partial Init Node (`PartialInitNode`)
+
+Pure code — no LLM, no PDF access. Loads what a prior `InitNode`/`PartialExportNode` run
+already persisted under `resources/<book_slug>/`:
+
+- `metadata.json` → `existing_metadata` (also seeds `total_pages` and `seed_answers`).
+- `exams/*.json` → `existing_exams`.
+- `images/` and `<source>.pdf` paths are resolved (not re-read/re-rasterized) so the Extract
+  node can read the same page images the original Init node produced.
+
+Raises if `book_slug` doesn't exist under `resources_dir` — resuming requires a prior run to
+have completed at least Init + Export once.
+
+### Partial Extract Node (`PartialExtractNode`)
+
+Extends `ExtractNode`. Builds batches only over `extract_start_page..extract_end_page` (same
+10-page/1-page-overlap batching as full mode, just scoped to the range) instead of
+`1..total_pages`.
+
+When constructed with `extract_answers=True` (new-source case only — the resume case passes
+`extract_answers=False` since answers were already extracted in a prior run), also appends a
+trailing batch (or batches) covering the last `ANSWER_TAIL_PAGES` (10) pages of the book,
+tagged `kind: "answers_only"` and routed to a separate, answers-only LLM prompt
+(`EXTRACT_ANSWERS_ONLY_INSTRUCTIONS`) that reports only the `answers` field. Skipped entirely
+when the selected range already reaches into that tail, to avoid a redundant LLM call over
+pages the main batches already cover.
+
+### Partial Export Node (`PartialExportNode`)
+
+Pure code. Instead of writing `state["metadata"]`/`state["exams"]` straight to disk (which
+would erase every exam this run didn't touch), it merges:
+
+- `metadata.exams` and `metadata.answers`: `existing_metadata` as the base, this run's
+  `metadata` overlaid on top (by `exam_id`, and per-question for answers) — new exams are
+  added, previously-known exams/answers not touched by this run are kept, and exams re-detected
+  this run are overridden.
+- `exams/*.json`: only the exam files this run actually (re-)extracted are written — a new
+  `exam_id` creates a new file, an existing one is overridden; every other exam file already on
+  disk is left untouched.
+
+The merged, full-book `metadata.json` is written back so the book's persisted state always
+reflects everything extracted so far, across every partial run.
+
+---
+
 ## Design Notes
 
 - **Why a separate Init node instead of rasterizing inside Extract:** rasterizing the whole

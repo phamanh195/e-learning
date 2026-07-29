@@ -5,6 +5,7 @@ import pytest
 from app.agents.ets_readning_extractor.nodes.aggregate_node import AggregateNode
 from app.agents.ets_readning_extractor.schemas import (
     AggregatedExamMeta,
+    AggregatedPartMeta,
     BatchExtraction,
     ExamMarker,
     ExtractedAnswerKey,
@@ -75,7 +76,14 @@ async def test_single_batch_groups_questions_paragraphs_and_answers() -> None:
 
     result = await AggregateNode()(_state([batch_result]))
 
-    assert result["metadata"].exams == [AggregatedExamMeta(exam_id="test1", name="Test 1", page=1)]
+    assert result["metadata"].exams == [
+        AggregatedExamMeta(
+            exam_id="test1",
+            name="Test 1",
+            page=1,
+            parts=[AggregatedPartMeta(part_id=7, page=1)],
+        )
+    ]
     (exam,) = result["exams"]
     assert exam.exam_id == "test1"
     assert [q.question_id for q in exam.questions] == [147, 148]
