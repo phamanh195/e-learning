@@ -92,6 +92,18 @@ uv run --directory backend python -m cli import-exams ets_2026 --copy-images
 uv run --directory backend python -m cli extract-reading <book_link> <book_name>
 uv run --directory backend python -m cli extract-reading ~/Downloads/ets_2026.pdf "ETS 2026"
 
+# Extract only a page range of a NEW source PDF (plus a trailing answers-only slice so
+# questions in that range can still be scored). book_name is only needed here, on the
+# first run for a book — it's what the book_slug is derived from.
+uv run --directory backend python -m cli extract-reading-partial <book_link> <book_name> --start-page <n> --end-page <n>
+uv run --directory backend python -m cli extract-reading-partial ~/Downloads/ets_2026.pdf "ETS 2026" --start-page 1 --end-page 40
+
+# Resume an incomplete extraction for an EXISTING book_slug (printed by the commands above):
+# (re-)extract only a page range and merge into resources/<book_slug>/. No book_name — the
+# book already exists, so only book_slug is needed.
+uv run --directory backend python -m cli resume-extract-reading <book_slug> --start-page <n> --end-page <n>
+uv run --directory backend python -m cli resume-extract-reading ets_2026 --start-page 41 --end-page 80
+
 # Delete ALL attempts, exams, and books from the database (prompts for confirmation).
 uv run --directory backend python -m cli clean-data
 

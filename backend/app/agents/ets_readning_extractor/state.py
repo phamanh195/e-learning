@@ -5,10 +5,12 @@ from app.agents.ets_readning_extractor.schemas import AggregatedExam, BatchExtra
 
 BATCH_SIZE = 10
 BATCH_OVERLAP = 1
-EXTRACT_MODEL = "gpt-5.4-mini"
+# Fallback only — the production model name is resolved from `settings.extract_model` and
+# dependency-injected by the agent classes in `agent.py` when they construct default nodes.
+EXTRACT_MODEL = "gemini-2.5-flash"
 MAX_CONCURRENT_BATCHES = 10
 EXTRACT_RPM_LIMIT = None
-ANSWER_TAIL_PAGES = 10
+ANSWER_TAIL_PAGES = 5
 
 
 class Batch(TypedDict):

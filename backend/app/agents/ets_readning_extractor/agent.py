@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from openai import AsyncOpenAI
+
 from app.agents.ets_readning_extractor.nodes import (
     AggregateNode,
     ExportNode,
@@ -10,6 +12,8 @@ from app.agents.ets_readning_extractor.nodes import (
     PartialInitNode,
 )
 from app.agents.ets_readning_extractor.state import ExtractorState
+from app.agents.ets_readning_extractor.utils import get_extract_client
+from app.core.config import settings
 from app.shared.agents.base_agent import BaseAgent
 from app.shared.agents.base_node import BaseNode
 
@@ -31,10 +35,15 @@ class ETSReadingExtractionAgent(BaseAgent[ExtractorState]):
         extract_node: BaseNode[ExtractorState] | None = None,
         aggregate_node: BaseNode[ExtractorState] | None = None,
         export_node: BaseNode[ExtractorState] | None = None,
+        client: AsyncOpenAI | None = None,
         rpm_limit: int | None = None,
     ) -> None:
         self._init_node = init_node or InitNode()
-        self._extract_node = extract_node or ExtractNode(rpm_limit=rpm_limit)
+        self._extract_node = extract_node or ExtractNode(
+            client=client or get_extract_client(),
+            model_name=settings.extract_model,
+            rpm_limit=rpm_limit,
+        )
         self._aggregate_node = aggregate_node or AggregateNode()
         self._export_node = export_node or ExportNode()
 
@@ -74,11 +83,15 @@ class ETSReadingPartialExtractionAgent(BaseAgent[ExtractorState]):
         extract_node: BaseNode[ExtractorState] | None = None,
         aggregate_node: BaseNode[ExtractorState] | None = None,
         export_node: BaseNode[ExtractorState] | None = None,
+        client: AsyncOpenAI | None = None,
         rpm_limit: int | None = None,
     ) -> None:
         self._init_node = init_node or InitNode()
         self._extract_node = extract_node or PartialExtractNode(
-            extract_answers=True, rpm_limit=rpm_limit
+            client=client or get_extract_client(),
+            model_name=settings.extract_model,
+            extract_answers=True,
+            rpm_limit=rpm_limit,
         )
         self._aggregate_node = aggregate_node or AggregateNode()
         self._export_node = export_node or ExportNode()
@@ -129,11 +142,15 @@ class ETSReadingResumeExtractionAgent(BaseAgent[ExtractorState]):
         extract_node: BaseNode[ExtractorState] | None = None,
         aggregate_node: BaseNode[ExtractorState] | None = None,
         export_node: BaseNode[ExtractorState] | None = None,
+        client: AsyncOpenAI | None = None,
         rpm_limit: int | None = None,
     ) -> None:
         self._partial_init_node = partial_init_node or PartialInitNode()
         self._extract_node = extract_node or PartialExtractNode(
-            extract_answers=False, rpm_limit=rpm_limit
+            client=client or get_extract_client(),
+            model_name=settings.extract_model,
+            extract_answers=False,
+            rpm_limit=rpm_limit,
         )
         self._aggregate_node = aggregate_node or AggregateNode()
         self._export_node = export_node or PartialExportNode()

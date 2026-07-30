@@ -9,7 +9,7 @@ from app.agents.ets_readning_extractor.nodes.extract_node import ExtractNode
 from app.agents.ets_readning_extractor.prompts import EXTRACT_ANSWERS_ONLY_INSTRUCTIONS
 from app.agents.ets_readning_extractor.schemas import BatchExtraction
 from app.agents.ets_readning_extractor.state import ANSWER_TAIL_PAGES, Batch, ExtractorState
-from app.infras.ai.openai_client import get_openai_client
+from app.agents.ets_readning_extractor.utils import get_extract_client
 
 
 class PartialExtractNode(ExtractNode):
@@ -38,7 +38,7 @@ class PartialExtractNode(ExtractNode):
     def _default_answer_only_agent_factory(self, batch: Batch) -> Agent:
         model = OpenAIChatModel(
             self._model_name,
-            provider=OpenAIProvider(openai_client=get_openai_client()),
+            provider=OpenAIProvider(openai_client=self._client or get_extract_client()),
         )
         return Agent(
             model=model,

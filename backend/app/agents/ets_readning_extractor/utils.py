@@ -1,7 +1,31 @@
 import asyncio
 from pathlib import Path
 
+from openai import AsyncOpenAI
+
+from app.core.config import settings
+from app.infras.ai.gemini_client import get_gemini_client
+from app.infras.ai.openai_client import get_openai_client
 from app.shared.utils.slug import slugify
+
+_EXTRACT_PROVIDER_CLIENTS = {
+    "gemini": get_gemini_client,
+    "openai": get_openai_client,
+}
+
+
+def get_extract_client() -> AsyncOpenAI:
+    """Client for `settings.extract_provider` ("gemini" by default, or "openai") — both are
+    wired up as OpenAI-compatible endpoints, so callers only need the client, not per-provider
+    wiring."""
+    try:
+        client_factory = _EXTRACT_PROVIDER_CLIENTS[settings.extract_provider]
+    except KeyError:
+        raise ValueError(
+            f"Unsupported extract_provider {settings.extract_provider!r}; "
+            f"expected one of {sorted(_EXTRACT_PROVIDER_CLIENTS)}"
+        ) from None
+    return client_factory()
 
 
 class RateLimiter:

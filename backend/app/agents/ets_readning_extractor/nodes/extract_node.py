@@ -3,6 +3,7 @@ import logging
 from collections.abc import Callable
 from pathlib import Path
 
+from openai import AsyncOpenAI
 from pydantic_ai import Agent, BinaryContent
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
@@ -19,8 +20,7 @@ from app.agents.ets_readning_extractor.state import (
     BatchResult,
     ExtractorState,
 )
-from app.agents.ets_readning_extractor.utils import RateLimiter, page_image_path
-from app.infras.ai.openai_client import get_openai_client
+from app.agents.ets_readning_extractor.utils import RateLimiter, get_extract_client, page_image_path
 from app.shared.agents.base_node import BaseNode
 
 logger = logging.getLogger(__name__)
@@ -32,6 +32,7 @@ class ExtractNode(BaseNode[ExtractorState]):
 
     def __init__(
         self,
+        client: AsyncOpenAI | None = None,
         model_name: str = EXTRACT_MODEL,
         batch_size: int = BATCH_SIZE,
         overlap: int = BATCH_OVERLAP,
@@ -40,6 +41,11 @@ class ExtractNode(BaseNode[ExtractorState]):
         max_concurrent_batches: int = MAX_CONCURRENT_BATCHES,
         rpm_limit: int | None = EXTRACT_RPM_LIMIT,
     ) -> None:
+        # `client` is dependency-injected by the owning agent (see `agent.py`), which resolves
+        # it from `settings.extract_provider`/`extract_model` once at agent construction time.
+        # Falls back to resolving it here too, so the node stays usable standalone (e.g. tests,
+        # ad-hoc scripts) without going through an agent.
+        self._client = client
         self._model_name = model_name
         self._batch_size = batch_size
         self._overlap = overlap
@@ -54,7 +60,7 @@ class ExtractNode(BaseNode[ExtractorState]):
     def _default_extraction_agent_factory(self, batch: Batch) -> Agent:
         model = OpenAIChatModel(
             self._model_name,
-            provider=OpenAIProvider(openai_client=get_openai_client()),
+            provider=OpenAIProvider(openai_client=self._client or get_extract_client()),
         )
         return Agent(
             model=model,

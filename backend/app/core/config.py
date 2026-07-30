@@ -30,5 +30,8 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openai_api_key: str = ""
 
+    extract_provider: str = "gemini"
+    extract_model: str = "gemini-2.5-flash"
+
 
 settings = Settings()
